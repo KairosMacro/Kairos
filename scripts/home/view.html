@@ -1,0 +1,182 @@
+<div class="home-container fade-in">
+	<div class="home-col profile-col">
+		<div class="section-title">PROFILE MANAGER</div>
+
+		<div class="card profile-card">
+			<div class="preset-row">
+				<span class="preset-label">Presets:</span>
+				<div
+					class="custom-select-wrap"
+					id="wrap-preset-dropdown"
+					style="min-width: 130px"
+				>
+					<div
+						class="custom-select-trigger"
+						id="trigger-preset-dropdown"
+						tabindex="0"
+					>
+						<span class="custom-select-text" id="text-preset-dropdown"
+							>Default</span
+						>
+						<span class="custom-select-arrow">▾</span>
+					</div>
+					<div
+						class="custom-select-menu hidden"
+						id="menu-preset-dropdown"
+						style="min-width: 140px"
+					></div>
+				</div>
+				<select
+					id="preset-dropdown"
+					class="preset-select"
+					style="display: none"
+					title="Select active preset"
+				></select>
+			</div>
+
+			<div class="button-grid">
+				<button
+					id="btn-profile-new"
+					class="btn btn-new"
+					title="Create a new profile"
+				>
+					New
+				</button>
+				<button
+					id="btn-profile-delete"
+					class="btn btn-delete"
+					title="Delete current profile"
+				>
+					Delete
+				</button>
+			</div>
+
+			<div class="button-grid">
+				<button
+					id="btn-profile-export"
+					class="btn btn-export"
+					title="Export profile to file"
+				>
+					Export
+				</button>
+				<button
+					id="btn-profile-import"
+					class="btn btn-import"
+					title="Import profile from file"
+				>
+					Import
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="home-col features-col">
+		<div class="section-title">ENABLE FEATURES</div>
+
+		<div class="features-grid">
+			<label class="feature-item" id="wrap-alt-macro">
+				<input
+					type="checkbox"
+					id="chk-alt-macro"
+					data-feature="alt_macro_enabled"
+					class="feature-checkbox"
+				/>
+				<span class="feature-name">Alt Macro</span>
+			</label>
+
+			<label class="feature-item" id="wrap-tracker">
+				<input
+					type="checkbox"
+					id="chk-tracker"
+					data-feature="tracker_enabled"
+					class="feature-checkbox"
+				/>
+				<span class="feature-name">Tracker</span>
+			</label>
+
+			<label class="feature-item" id="wrap-warns">
+				<input
+					type="checkbox"
+					id="chk-warns"
+					data-feature="warns_enabled"
+					class="feature-checkbox"
+				/>
+				<span class="feature-name">Warns</span>
+			</label>
+
+			<label class="feature-item" id="wrap-boost-bar">
+				<input
+					type="checkbox"
+					id="chk-boost-bar"
+					data-feature="boost_bar_enabled"
+					class="feature-checkbox"
+				/>
+				<span class="feature-name">Boost Bar</span>
+			</label>
+
+			<label class="feature-item" id="wrap-stat-monitor">
+				<input
+					type="checkbox"
+					id="chk-stat-monitor"
+					data-feature="stat_monitor_enabled"
+					class="feature-checkbox"
+				/>
+				<span class="feature-name">Stat Monitor</span>
+			</label>
+
+			<label class="feature-item" id="wrap-key-alignment">
+				<input
+					type="checkbox"
+					id="chk-key-alignment"
+					data-feature="key_alignment_enabled"
+					class="feature-checkbox"
+				/>
+				<span class="feature-name">Key Alignment</span>
+			</label>
+
+			<label class="feature-item" id="wrap-magnifier">
+				<input
+					type="checkbox"
+					id="chk-magnifier"
+					data-feature="magnifier_enabled"
+					class="feature-checkbox"
+				/>
+				<span class="feature-name">Magnifier</span>
+			</label>
+		</div>
+	</div>
+</div>
+
+<div id="home-modal-overlay" class="modal-overlay hidden">
+	<div id="modal-new-profile" class="modal-card hidden">
+		<div class="modal-header">Create New Profile</div>
+		<input
+			type="text"
+			id="input-new-profile-name"
+			class="modal-input"
+			placeholder="Profile name..."
+			maxlength="30"
+		/>
+		<div class="modal-actions">
+			<button id="btn-cancel-new" class="btn btn-secondary">Cancel</button>
+			<button id="btn-confirm-new" class="btn btn-primary">Create</button>
+		</div>
+	</div>
+
+	<div id="modal-delete-profile" class="modal-card hidden">
+		<div class="modal-header danger">Delete Profile?</div>
+		<p class="modal-text">
+			Are you sure you want to delete profile '<span
+				id="lbl-delete-target"
+				class="target-bold"
+			></span
+			>'?<br /><br />This action cannot be undone.
+		</p>
+		<div class="modal-actions">
+			<button id="btn-cancel-delete" class="btn btn-secondary">
+				Cancel
+			</button>
+			<button id="btn-confirm-delete" class="btn btn-danger">Delete</button>
+		</div>
+	</div>
+</div>

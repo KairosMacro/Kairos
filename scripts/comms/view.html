@@ -1,0 +1,590 @@
+<div class="comms-container fade-in">
+	<div class="comms-topbar">
+		<label class="toggle-row">
+			<input type="checkbox" id="chk-comms-enable" class="comms-checkbox" />
+			<span class="toggle-text" style="font-weight: 700; font-size: 12px"
+				>Enable Communication</span
+			>
+		</label>
+
+		<div class="comms-status-indicator">
+			<span class="status-label">Status:</span>
+			<span class="status-val disconnected" id="lbl-comms-status"
+				>Disconnected</span
+			>
+		</div>
+
+		<div class="role-selector-wrap">
+			<span class="role-label">Role:</span>
+			<select id="sel-comms-role" class="comms-select" disabled>
+				<option value="Main">Main (Server)</option>
+				<option value="Alt">Alt (Client)</option>
+			</select>
+		</div>
+	</div>
+
+	<div id="comms-main-view" class="comms-grid">
+		<div class="comms-col left-col">
+			<div class="card comms-card compact" id="box-comm-modes">
+				<div class="box-header">
+					<span class="card-title">COMMUNICATION MODES</span>
+				</div>
+				<div class="styles-checkboxes">
+					<label class="toggle-row">
+						<input
+							type="checkbox"
+							id="chk-style-ipc"
+							class="comms-checkbox"
+						/>
+						<span class="toggle-text">Same Computer (IPC)</span>
+					</label>
+					<label class="toggle-row">
+						<input
+							type="checkbox"
+							id="chk-style-lan"
+							class="comms-checkbox"
+						/>
+						<span class="toggle-text">Same Network (LAN)</span>
+					</label>
+					<label class="toggle-row">
+						<input
+							type="checkbox"
+							id="chk-style-wan"
+							class="comms-checkbox"
+						/>
+						<span class="toggle-text">Internet (WAN)</span>
+					</label>
+				</div>
+			</div>
+
+			<div class="card comms-card compact" id="box-remote-alts">
+				<div class="box-header">
+					<span class="box-title">REMOTE ALT CONTROL</span>
+				</div>
+				<div class="remote-alts-actions">
+					<button class="btn-comms-action" id="btn-launch-alts">
+						Launch Alts
+					</button>
+					<button class="btn-comms-action" id="btn-pause-alts">
+						Pause Alts
+					</button>
+					<button class="btn-comms-action danger" id="btn-stop-alts">
+						Stop Alts
+					</button>
+				</div>
+			</div>
+
+			<div
+				class="card comms-card console-card"
+				id="card-comms-logs"
+				style="flex: 1; min-height: 0"
+			>
+				<div class="box-header">
+					<span class="box-title">LOGS</span>
+					<div class="btn-group-small" id="comms-test-actions">
+						<button class="btn-action-small" id="btn-test-comms">
+							Test Comms
+						</button>
+						<button class="btn-action-small" id="btn-test-buffs">
+							Test Buffs
+						</button>
+						<button class="btn-action-small" id="btn-inspect-buffs">
+							Inspect
+						</button>
+						<button class="btn-action-small" id="btn-clear-logs">
+							Clear
+						</button>
+						<button class="btn-action-small" id="btn-expand-logs">
+							⤢
+						</button>
+					</div>
+				</div>
+				<div
+					class="console-body"
+					id="comms-log-console"
+					style="flex: 1; overflow-y: auto; cursor: pointer"
+				>
+					<div class="log-placeholder">No logs to be shown...</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="comms-col right-col">
+			<div class="card comms-card compact" id="box-main-identity">
+				<div class="box-header">
+					<span class="box-title">MAIN PROFILE</span>
+				</div>
+				<div class="form-row">
+					<span class="form-label">Main ID:</span>
+					<input
+						type="text"
+						id="txt-main-id"
+						class="comms-input"
+						value="Main"
+					/>
+				</div>
+			</div>
+
+			<div class="card comms-card compact" id="box-ipc">
+				<div class="box-header">
+					<span class="box-title">SAME COMPUTER (IPC)</span>
+					<button class="btn-copy-small" id="btn-copy-ipc">
+						Copy for Alt
+					</button>
+				</div>
+				<div class="form-row">
+					<span class="form-label">Pipe RX:</span>
+					<input
+						type="text"
+						id="txt-pipe-rx"
+						class="comms-input"
+						value="\\.\pipe\kairos_main_rx"
+						readonly
+					/>
+				</div>
+			</div>
+
+			<div class="card comms-card compact" id="box-lan">
+				<div class="box-header">
+					<span class="box-title">SAME NETWORK (LAN)</span>
+					<button class="btn-copy-small" id="btn-copy-lan">
+						Copy for Alt
+					</button>
+				</div>
+				<div class="form-row">
+					<span class="form-label">Local IP:</span>
+					<div class="ip-row">
+						<input
+							type="text"
+							id="txt-lan-ip"
+							class="comms-input"
+							value="127.0.0.1"
+							readonly
+						/>
+						<button class="btn-action-small" id="btn-copy-lan-ip">
+							Copy
+						</button>
+					</div>
+				</div>
+				<div class="form-grid-2">
+					<div class="form-row">
+						<span class="form-label">Port:</span>
+						<input
+							type="text"
+							id="txt-lan-port"
+							class="comms-input"
+							value="8765"
+						/>
+					</div>
+					<div class="form-row">
+						<span class="form-label">Password:</span>
+						<div class="ip-row">
+							<input
+								type="password"
+								id="txt-lan-token"
+								class="comms-input"
+								value=""
+							/>
+							<button
+								class="btn-action-small"
+								id="btn-gen-lan-token"
+								title="Generate password"
+							>
+								Gen
+							</button>
+							<button
+								class="btn-action-small"
+								id="btn-copy-lan-token"
+								title="Copy password"
+							>
+								Copy
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card comms-card compact" id="box-wan">
+				<div class="box-header">
+					<span class="box-title">INTERNET (WAN)</span>
+					<div class="btn-group-small">
+						<button class="btn-copy-small" id="btn-copy-wan">
+							Copy for Alt
+						</button>
+						<button class="btn-copy-small" id="btn-regen-rsa">
+							Reset Encryption
+						</button>
+					</div>
+				</div>
+				<div class="form-row">
+					<span class="form-label">Broker:</span>
+					<div
+						class="custom-select-wrap full-width"
+						id="wrap-wan-broker"
+						style="width: 100%"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-wan-broker"
+							tabindex="0"
+						>
+							<span class="custom-select-text" id="text-wan-broker"
+								>broker.hivemq.com</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-wan-broker"
+							style="width: 100%"
+						></div>
+					</div>
+					<select
+						id="sel-wan-broker"
+						class="comms-select"
+						style="display: none"
+					>
+						<option value="broker.hivemq.com">broker.hivemq.com</option>
+						<option value="broker.emqx.io">broker.emqx.io</option>
+						<option value="test.mosquitto.org">test.mosquitto.org</option>
+						<option value="Automatic">Automatic</option>
+					</select>
+				</div>
+				<div class="form-grid-2">
+					<div class="form-row">
+						<span class="form-label">Port:</span>
+						<input
+							type="text"
+							id="txt-wan-port"
+							class="comms-input"
+							value="1883"
+						/>
+					</div>
+					<div class="form-row">
+						<span class="form-label">Channel:</span>
+						<div class="ip-row">
+							<input
+								type="password"
+								id="txt-wan-topic"
+								class="comms-input"
+								value=""
+							/>
+							<button
+								class="btn-action-small"
+								id="btn-gen-wan-topic"
+								title="Generate channel"
+							>
+								Gen
+							</button>
+							<button
+								class="btn-action-small"
+								id="btn-copy-wan-topic"
+								title="Copy channel"
+							>
+								Copy
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="comms-alt-view" class="comms-grid hidden" style="display: none">
+		<div class="comms-col left-col">
+			<div class="card comms-card compact" id="box-alt-identity">
+				<div class="box-header">
+					<span class="box-title">ALT PROFILE</span>
+				</div>
+				<div class="form-row">
+					<span class="form-label">Alt ID:</span>
+					<input
+						type="text"
+						id="txt-alt-id"
+						class="comms-input"
+						value="Alt_1"
+					/>
+				</div>
+			</div>
+
+			<div class="card comms-card compact" id="box-alt-target-config">
+				<div class="box-header">
+					<span class="box-title">TARGET CONFIGURATION</span>
+					<button class="btn-copy-small" id="btn-alt-copy-settings">
+						Copy for Alt
+					</button>
+				</div>
+				<button class="btn-paste-connection" id="btn-alt-paste-apply">
+					Paste settings from Main
+				</button>
+				<div class="form-row" style="margin-top: 8px">
+					<span class="form-label">Target:</span>
+					<div
+						class="custom-select-wrap full-width"
+						id="wrap-alt-target-mode"
+						style="width: 100%"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-alt-target-mode"
+							tabindex="0"
+						>
+							<span class="custom-select-text" id="text-alt-target-mode"
+								>Same Computer (IPC)</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-alt-target-mode"
+							style="width: 100%"
+						></div>
+					</div>
+					<select
+						id="sel-alt-target-mode"
+						class="comms-select"
+						style="display: none"
+					>
+						<option value="1">Same Computer (IPC)</option>
+						<option value="2">Same Network (LAN)</option>
+						<option value="3">Internet (WAN)</option>
+					</select>
+				</div>
+
+				<div class="target-field-group" id="group-alt-target-ipc">
+					<div class="form-row">
+						<span class="form-label">Pipe TX:</span>
+						<input
+							type="text"
+							id="txt-alt-pipe-tx"
+							class="comms-input"
+							value="\\.\pipe\kairos_main_rx"
+						/>
+					</div>
+				</div>
+
+				<div class="target-field-group" id="group-alt-target-lan">
+					<div class="form-row">
+						<span class="form-label">Host IP:</span>
+						<input
+							type="text"
+							id="txt-alt-lan-ip"
+							class="comms-input"
+							placeholder="192.168.1.X"
+						/>
+					</div>
+					<div class="form-grid-2">
+						<div class="form-row">
+							<span class="form-label">Port:</span>
+							<input
+								type="text"
+								id="txt-alt-lan-port"
+								class="comms-input"
+								value="8765"
+							/>
+						</div>
+						<div class="form-row">
+							<span class="form-label">Password:</span>
+							<input
+								type="password"
+								id="txt-alt-lan-token"
+								class="comms-input"
+								placeholder="Password"
+							/>
+						</div>
+					</div>
+				</div>
+
+				<div class="target-field-group" id="group-alt-target-wan">
+					<div class="form-row">
+						<span class="form-label">Broker:</span>
+						<div
+							class="custom-select-wrap full-width"
+							id="wrap-alt-wan-broker"
+							style="width: 100%"
+						>
+							<div
+								class="custom-select-trigger"
+								id="trigger-alt-wan-broker"
+								tabindex="0"
+							>
+								<span
+									class="custom-select-text"
+									id="text-alt-wan-broker"
+									>broker.hivemq.com</span
+								>
+								<span class="custom-select-arrow">▾</span>
+							</div>
+							<div
+								class="custom-select-menu hidden"
+								id="menu-alt-wan-broker"
+								style="width: 100%"
+							></div>
+						</div>
+						<select
+							id="sel-alt-wan-broker"
+							class="comms-select"
+							style="display: none"
+						>
+							<option value="broker.hivemq.com">
+								broker.hivemq.com
+							</option>
+							<option value="broker.emqx.io">broker.emqx.io</option>
+							<option value="test.mosquitto.org">
+								test.mosquitto.org
+							</option>
+						</select>
+					</div>
+					<div class="form-grid-2">
+						<div class="form-row">
+							<span class="form-label">Port:</span>
+							<input
+								type="text"
+								id="txt-alt-wan-port"
+								class="comms-input"
+								value="1883"
+							/>
+						</div>
+						<div class="form-row">
+							<span class="form-label">Channel:</span>
+							<input
+								type="password"
+								id="txt-alt-wan-topic"
+								class="comms-input"
+								placeholder="Channel"
+							/>
+						</div>
+					</div>
+					<div class="form-row">
+						<span class="form-label">Host Pub Key:</span>
+						<input
+							type="password"
+							id="txt-alt-wan-rsa"
+							class="comms-input"
+							placeholder="Host Public Key"
+							readonly
+						/>
+					</div>
+				</div>
+			</div>
+
+			<div class="card comms-card compact" id="box-alt-remote-control">
+				<div class="box-header">
+					<span class="box-title">REMOTE CONTROL</span>
+				</div>
+				<div class="remote-master-row">
+					<label class="toggle-row">
+						<input
+							type="checkbox"
+							id="chk-alt-allow-remote"
+							class="comms-checkbox"
+						/>
+						<span class="toggle-text">Allow Remote Control</span>
+					</label>
+					<div class="v-divider"></div>
+					<div class="remote-action-checks">
+						<label class="toggle-row">
+							<input
+								type="checkbox"
+								id="chk-alt-remote-start"
+								class="comms-checkbox"
+							/>
+							<span class="toggle-text">Start</span>
+						</label>
+						<label class="toggle-row">
+							<input
+								type="checkbox"
+								id="chk-alt-remote-pause"
+								class="comms-checkbox"
+							/>
+							<span class="toggle-text">Pause</span>
+						</label>
+						<label class="toggle-row">
+							<input
+								type="checkbox"
+								id="chk-alt-remote-stop"
+								class="comms-checkbox"
+							/>
+							<span class="toggle-text">Stop</span>
+						</label>
+					</div>
+				</div>
+				<div class="remote-secondary-row">
+					<label class="toggle-row">
+						<input
+							type="checkbox"
+							id="chk-alt-close-roblox"
+							class="comms-checkbox"
+						/>
+						<span class="toggle-text">Close Roblox on Remote Stop</span>
+					</label>
+				</div>
+			</div>
+		</div>
+
+		<div class="comms-col right-col">
+			<div
+				class="card comms-card console-card"
+				id="card-alt-comms-logs"
+				style="flex: 1; min-height: 0; height: 100%"
+			>
+				<div class="box-header">
+					<span class="box-title">MESSAGE LOGS</span>
+					<div class="btn-group-small" id="comms-alt-test-actions">
+						<button class="btn-action-small" id="btn-alt-test-comms">
+							Test Comms
+						</button>
+						<button class="btn-action-small" id="btn-alt-test-buffs">
+							Test Buffs
+						</button>
+						<button class="btn-action-small" id="btn-alt-inspect-buffs">
+							Inspect
+						</button>
+						<button class="btn-action-small" id="btn-alt-clear-logs">
+							Clear
+						</button>
+						<button class="btn-action-small" id="btn-alt-expand-logs">
+							⤢
+						</button>
+					</div>
+				</div>
+				<div
+					class="console-body"
+					id="comms-alt-log-console"
+					style="flex: 1; min-height: 0; overflow-y: auto; cursor: pointer"
+				>
+					<div class="log-placeholder">No logs to be shown...</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div
+	id="modal-logs-expanded"
+	class="modal-overlay hidden"
+	style="display: none"
+>
+	<div class="modal-card logs-expanded-card">
+		<div class="box-header">
+			<span class="box-title" style="font-size: 12px; font-weight: 700"
+				>COMMUNICATION MESSAGE LOGS</span
+			>
+			<div class="btn-group-small">
+				<button class="btn-action-small" id="btn-clear-expanded-logs">
+					Clear
+				</button>
+				<button class="btn-close-modal" id="btn-close-expanded-logs">
+					✕
+				</button>
+			</div>
+		</div>
+		<div
+			class="console-body"
+			id="comms-expanded-console"
+			style="flex: 1; min-height: 280px; overflow-y: auto"
+		>
+			<div class="log-placeholder">No logs to be shown...</div>
+		</div>
+	</div>
+</div>

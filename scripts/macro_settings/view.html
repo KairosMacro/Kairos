@@ -1,0 +1,369 @@
+<div class="settings-container fade-in">
+	<div class="settings-grid">
+		<div class="settings-col">
+			<div class="card settings-card">
+				<div class="card-title">HOTKEYS</div>
+
+				<div class="keybind-row">
+					<span class="keybind-label">Start Macro:</span>
+					<div class="keybind-action-group">
+						<div class="key-badge" id="lbl-start-hotkey">F1</div>
+						<button
+							class="btn-rebind"
+							data-action="start_hotkey"
+							data-label="Start Macro"
+							onclick="
+								window.SettingsFeature?.promptRebind(
+									'start_hotkey',
+									'Start Macro',
+								)
+							"
+						>
+							Set
+						</button>
+					</div>
+				</div>
+
+				<div class="keybind-row">
+					<span class="keybind-label">Pause Macro:</span>
+					<div class="keybind-action-group">
+						<div class="key-badge" id="lbl-pause-hotkey">F2</div>
+						<button
+							class="btn-rebind"
+							data-action="pause_hotkey"
+							data-label="Pause Macro"
+							onclick="
+								window.SettingsFeature?.promptRebind(
+									'pause_hotkey',
+									'Pause Macro',
+								)
+							"
+						>
+							Set
+						</button>
+					</div>
+				</div>
+
+				<div class="keybind-row">
+					<span class="keybind-label">Stop Macro:</span>
+					<div class="keybind-action-group">
+						<div class="key-badge" id="lbl-stop-hotkey">F3</div>
+						<button
+							class="btn-rebind"
+							data-action="stop_hotkey"
+							data-label="Stop Macro"
+							onclick="
+								window.SettingsFeature?.promptRebind(
+									'stop_hotkey',
+									'Stop Macro',
+								)
+							"
+						>
+							Set
+						</button>
+					</div>
+				</div>
+
+				<div class="divider" id="divider-align"></div>
+
+				<div class="keybind-row" id="row-align-key">
+					<span class="keybind-label">Align Key:</span>
+					<div class="keybind-action-group">
+						<div class="key-badge" id="lbl-alignment-key">e</div>
+						<button
+							class="btn-rebind"
+							data-action="alignment_key"
+							data-label="Align Key"
+							onclick="
+								window.SettingsFeature?.promptRebind(
+									'alignment_key',
+									'Align Key',
+								)
+							"
+						>
+							Set
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="settings-col">
+			<div class="card settings-card">
+				<div class="card-title">MISC SETTINGS</div>
+
+				<label class="toggle-row">
+					<input type="checkbox" id="chk-hide-on-run" />
+					<span class="toggle-text"
+						>Hide on Run (Minimize when running)</span
+					>
+				</label>
+
+				<div class="divider"></div>
+
+				<label class="toggle-row">
+					<input type="checkbox" id="chk-always-on-top" />
+					<span class="toggle-text">Always on Top</span>
+				</label>
+
+				<div class="divider"></div>
+
+				<div class="pref-row">
+					<span
+						class="pref-label"
+						title="Variance offset for pixel & buff detection. Auto resolves to +1 for AMD/Intel, 0 for NVIDIA."
+						>Color Variance Offset:</span
+					>
+					<div
+						class="custom-select-wrap"
+						id="wrap-color-offset"
+						style="min-width: 155px"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-color-offset"
+							tabindex="0"
+						>
+							<span class="custom-select-text" id="text-color-offset"
+								>Auto (Detect GPU)</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-color-offset"
+							style="min-width: 155px"
+						></div>
+					</div>
+					<select
+						id="sel-color-offset"
+						class="pref-select"
+						style="display: none"
+					>
+						<option value="auto">Auto (Detect GPU)</option>
+						<option value="0">0 (NVIDIA Default)</option>
+						<option value="1">+1 (AMD / Intel)</option>
+						<option value="2">+2 (High Variance)</option>
+					</select>
+				</div>
+
+				<div class="divider"></div>
+
+				<div class="pref-row">
+					<span
+						class="pref-label"
+						title="Screen capture backend: WGC (fastest Direct3D 11 swapchain capture, no yellow border), DXGI (DirectX desktop duplication), or GDI (legacy BitBlt)."
+						>Preferred Capture Mode:</span
+					>
+					<div
+						class="custom-select-wrap"
+						id="wrap-capture-mode"
+						style="min-width: 155px"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-capture-mode"
+							tabindex="0"
+						>
+							<span class="custom-select-text" id="text-capture-mode"
+								>WGC (Recommended)</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-capture-mode"
+							style="min-width: 155px"
+						></div>
+					</div>
+					<select
+						id="sel-capture-mode"
+						class="pref-select"
+						style="display: none"
+					>
+						<option value="wgc">WGC (Recommended)</option>
+						<option value="dxgi">DXGI (Fastest)</option>
+						<option value="gdi">GDI (Fallback)</option>
+					</select>
+				</div>
+
+				<div class="divider"></div>
+
+				<div
+					class="pref-row"
+					style="flex-direction: column; align-items: stretch; gap: 6px"
+				>
+					<div
+						style="
+							display: flex;
+							justify-content: space-between;
+							align-items: center;
+						"
+					>
+						<span
+							class="pref-label"
+							title="Controls how frequently player movement speed and haste stacks are detected. Higher Hz responds faster to speed changes but uses slightly more CPU."
+							>Detection Rate:</span
+						>
+						<div style="display: flex; align-items: center; gap: 6px">
+							<span
+								id="badge-polling-tier"
+								style="
+									font-size: 10px;
+									font-weight: 700;
+									text-transform: uppercase;
+									padding: 1px 6px;
+									border-radius: 3px;
+									background: rgba(16, 185, 129, 0.15);
+									color: #10b981;
+									border: 1px solid rgba(16, 185, 129, 0.3);
+								"
+								>Optimal</span
+							>
+							<span
+								id="lbl-polling-hz"
+								style="
+									font-family: var(--font-mono);
+									font-size: 11px;
+									font-weight: 700;
+									color: var(--accent-purple);
+									min-width: 48px;
+									text-align: right;
+								"
+								>60 Hz</span
+							>
+						</div>
+					</div>
+					<div style="display: flex; align-items: center; gap: 10px">
+						<input
+							type="range"
+							id="range-polling-hz"
+							min="25"
+							max="120"
+							step="1"
+							value="60"
+							style="
+								flex: 1;
+								accent-color: var(--accent-purple);
+								cursor: pointer;
+							"
+						/>
+					</div>
+					<div
+						id="desc-polling-hz"
+						style="
+							font-size: 10px;
+							color: var(--text-dim);
+							line-height: 1.3;
+						"
+					>
+						Optimal - Matches standard 60 FPS gameplay (Recommended)
+					</div>
+				</div>
+
+				<div class="divider"></div>
+
+				<label class="toggle-row">
+					<input type="checkbox" id="chk-show-capture-tooltip" />
+					<span class="toggle-text">Show Capture Latency Tooltip</span>
+				</label>
+			</div>
+		</div>
+	</div>
+
+	<div class="card settings-card macro-images-card">
+		<div class="macro-images-header">
+			<div class="card-title">IMAGE PACKS</div>
+			<div class="macro-images-actions">
+				<button
+					class="btn-img-action"
+					id="btn-open-bitmap-folder"
+					title="Open bitmaps directory in File Explorer"
+				>
+					Open Folder
+				</button>
+				<button
+					class="btn-img-action"
+					id="btn-reload-bitmaps"
+					title="Reload active bitmap packs"
+				>
+					Reload
+				</button>
+			</div>
+		</div>
+
+		<div class="images-columns">
+			<div class="images-col enabled-col">
+				<div class="col-header">
+					<span class="col-title">ENABLED</span>
+					<span class="col-hint">Priority order (Top = highest)</span>
+				</div>
+				<div class="images-list" id="images-enabled-list"></div>
+			</div>
+
+			<div class="images-col disabled-col">
+				<div class="col-header">
+					<span class="col-title">DISABLED</span>
+					<span class="col-hint">Click to enable</span>
+				</div>
+				<div class="images-grid-disabled" id="images-disabled-list"></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card settings-card process-monitor-card">
+		<div class="process-monitor-header">
+			<div class="card-title">MODULE VIEWER</div>
+		</div>
+
+		<div class="process-table-wrapper">
+			<table class="process-table">
+				<thead>
+					<tr>
+						<th>Module</th>
+						<th>PID</th>
+						<th>Status</th>
+						<th>Heartbeat</th>
+						<th style="text-align: right">Action</th>
+					</tr>
+				</thead>
+				<tbody id="process-table-body">
+					<tr>
+						<td colspan="5" class="process-empty-cell">
+							Loading modules...
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+<div
+	id="modal-rebind-overlay"
+	class="modal-overlay hidden"
+	style="display: none"
+>
+	<div class="modal-card">
+		<div class="modal-header" id="rebind-modal-title">Set Keybind</div>
+		<p class="modal-desc">
+			Press any key or click a mouse button (LButton, RButton, MButton,
+			XButton1, XButton2).
+		</p>
+		<div class="key-capture-box" id="key-capture-display" tabindex="0">
+			Listening for input...
+		</div>
+		<div class="modal-actions">
+			<button
+				id="btn-cancel-rebind"
+				class="btn btn-secondary"
+				onclick="window.SettingsFeature?.closeRebind()"
+			>
+				Cancel
+			</button>
+			<button id="btn-confirm-rebind" class="btn btn-primary">
+				Save Keybind
+			</button>
+		</div>
+	</div>
+</div>
