@@ -1,0 +1,360 @@
+<div class="stat-monitor-container fade-in">
+	<div class="stat-columns">
+		<div class="stat-col left-col">
+			<div class="card stat-card">
+				<div class="card-title">CONFIGURE DATA</div>
+
+				<div class="form-row">
+					<label class="form-label" for="sel-ocr-lang"
+						>OCR Language:</label
+					>
+					<div
+						class="custom-select-wrap"
+						id="wrap-ocr-lang"
+						style="flex: 1; max-width: 190px"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-ocr-lang"
+							tabindex="0"
+						>
+							<span class="custom-select-text" id="text-ocr-lang"
+								>Loading languages...</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-ocr-lang"
+							style="max-height: 180px"
+						></div>
+					</div>
+					<select
+						id="sel-ocr-lang"
+						class="stat-select"
+						style="display: none"
+					>
+						<option value="en-US">Loading installed languages...</option>
+					</select>
+				</div>
+
+				<div class="form-row">
+					<label class="form-label" for="sel-date-format"
+						>Date Format:</label
+					>
+					<div
+						class="custom-select-wrap"
+						id="wrap-date-format"
+						style="flex: 1; max-width: 220px"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-date-format"
+							tabindex="0"
+						>
+							<span class="custom-select-text" id="text-date-format"
+								>Loading format...</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-date-format"
+							style="max-height: 180px; min-width: 220px"
+						></div>
+					</div>
+					<select
+						id="sel-date-format"
+						class="stat-select"
+						style="display: none"
+					>
+						<option value="MMM d, yyyy">MMM d, yyyy</option>
+						<option value="MMMM d, yyyy">MMMM d, yyyy</option>
+						<option value="MMMM d. yyyy">MMMM d. yyyy</option>
+						<option value="M/d/yyyy">M/d/yyyy</option>
+						<option value="d MMM, yyyy">d MMM, yyyy</option>
+						<option value="d/M/yyyy">d/M/yyyy</option>
+						<option value="yyyy-MM-dd">yyyy-MM-dd</option>
+					</select>
+				</div>
+
+				<div class="divider"></div>
+
+				<label class="toggle-row">
+					<input type="checkbox" id="chk-auto-graph" />
+					<span class="toggle-text">Open Graph After Generating</span>
+				</label>
+
+				<div class="divider"></div>
+
+				<button
+					class="btn-stat-action"
+					id="btn-open-buff-modal"
+					style="font-weight: 600"
+				>
+					<svg
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+					>
+						<circle cx="12" cy="12" r="3"></circle>
+						<path
+							d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+						></path>
+					</svg>
+					Configure Detectable Buffs...
+				</button>
+				<div
+					id="buff-status-count"
+					style="
+						margin-top: 6px;
+						font-size: 11px;
+						color: var(--text-muted);
+						text-align: center;
+					"
+				>
+					Loading detection status...
+				</div>
+			</div>
+		</div>
+
+		<div class="stat-col right-col">
+			<div class="card stat-card">
+				<div class="card-title">MISC & DATA EXPORT</div>
+				<div class="form-row">
+					<label class="form-label" for="sel-export-format"
+						>Export Format:</label
+					>
+					<div
+						class="custom-select-wrap"
+						id="wrap-export-format"
+						style="flex: 1; max-width: 190px"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-export-format"
+							tabindex="0"
+						>
+							<span class="custom-select-text" id="text-export-format"
+								>CSV Spreadsheet (.csv)</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-export-format"
+						></div>
+					</div>
+					<select
+						id="sel-export-format"
+						class="stat-select"
+						style="display: none"
+					>
+						<option value="csv">CSV Spreadsheet (.csv)</option>
+						<option value="json">JSON Document (.json)</option>
+					</select>
+				</div>
+				<div class="action-btn-list" style="margin-top: 4px">
+					<button class="btn-stat-action" id="btn-redraw-file">
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<path
+								d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+							></path>
+							<polyline points="14 2 14 8 20 8"></polyline>
+							<line x1="16" y1="13" x2="8" y2="13"></line>
+							<line x1="16" y1="17" x2="8" y2="17"></line>
+						</svg>
+						Redraw from File...
+					</button>
+					<button class="btn-stat-action" id="btn-draw-active">
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<path
+								d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"
+							/>
+						</svg>
+						Force Draw Active Graph
+					</button>
+					<button class="btn-stat-action" id="btn-open-folder">
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<path
+								d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
+							></path>
+						</svg>
+						Open Graphs Folder
+					</button>
+				</div>
+			</div>
+
+			<div class="card stat-card" id="card-test-graph">
+				<div class="card-title">TEST</div>
+				<div class="action-btn-list">
+					<button class="btn-stat-action" id="btn-gen-test-graph">
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<polyline
+								points="22 12 18 12 15 21 9 3 6 12 2 12"
+							></polyline>
+						</svg>
+						Generate Test Graph
+					</button>
+					<label class="toggle-row" style="margin-top: 4px">
+						<input type="checkbox" id="chk-all-buffs" />
+						<span class="toggle-text">Generate ALL Buffs</span>
+					</label>
+					<button
+						class="btn-stat-action"
+						id="btn-copy-detected"
+						style="margin-top: 6px"
+					>
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<rect
+								x="9"
+								y="9"
+								width="13"
+								height="13"
+								rx="2"
+								ry="2"
+							></rect>
+							<path
+								d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+							></path>
+						</svg>
+						Copy Detected
+					</button>
+					<label class="toggle-row" style="margin-top: 4px">
+						<input type="checkbox" id="chk-debug-tooltip" />
+						<span class="toggle-text">Show Detection Tooltip</span>
+					</label>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="buff-toggles-modal" class="modal-overlay hidden">
+	<div class="buff-modal-card">
+		<div
+			class="buff-modal-header"
+			onmousedown="
+				if (
+					event.target.tagName !== 'BUTTON' &&
+					!event.target.closest('button')
+				)
+					Bridge.drag();
+			"
+		>
+			<div style="display: flex; flex-direction: column; gap: 2px">
+				<span class="buff-modal-title"
+					>Enable / Disable Detectable Buffs</span
+				>
+				<span
+					id="buff-modal-count"
+					style="font-size: 11px; color: var(--text-muted)"
+					>0 / 0 Monitored</span
+				>
+			</div>
+			<button class="btn-close-modal" id="btn-close-buff-modal">✕</button>
+		</div>
+		<div class="buff-search-bar-row">
+			<div class="buff-search-wrap">
+				<svg
+					class="buff-search-icon"
+					width="13"
+					height="13"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+				>
+					<circle cx="11" cy="11" r="8"></circle>
+					<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+				</svg>
+				<input
+					type="text"
+					id="txt-buff-search"
+					class="buff-search-input"
+					placeholder="Search buffs (e.g. Wealth Clock, Blue Boost)..."
+					autocomplete="off"
+				/>
+				<button
+					class="buff-search-clear"
+					id="btn-clear-buff-search"
+					title="Clear search"
+					style="display: none"
+				>
+					✕
+				</button>
+			</div>
+		</div>
+		<div class="buff-category-tabs" id="buff-category-tabs">
+			<button class="buff-tab-btn active" data-cat="all">All</button>
+			<button class="buff-tab-btn" data-cat="buffs">Buffs</button>
+			<button class="buff-tab-btn" data-cat="items">Items</button>
+			<button class="buff-tab-btn" data-cat="passives">Passives</button>
+			<button class="buff-tab-btn" data-cat="wall">Wall Buffs</button>
+			<button class="buff-tab-btn" data-cat="active">Active & Color</button>
+			<button class="buff-tab-btn" data-cat="fields">Fields</button>
+		</div>
+		<div class="buff-grid-scroll" id="buff-grid-scroll"></div>
+		<div class="buff-modal-footer">
+			<button
+				class="btn-stat-action"
+				id="btn-buff-select-all"
+				style="width: auto; padding: 4px 12px"
+			>
+				Select All
+			</button>
+			<button
+				class="btn-stat-action"
+				id="btn-buff-deselect-all"
+				style="width: auto; padding: 4px 12px"
+			>
+				Deselect All
+			</button>
+			<button
+				class="btn-primary-action"
+				id="btn-save-buff-modal"
+				style="margin-left: auto; width: auto; padding: 4px 16px"
+			>
+				Done
+			</button>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,353 @@
+<div class="path-runner-container fade-in">
+	<div class="runner-columns">
+		<div class="runner-col left-col">
+			<div class="card runner-card">
+				<div class="card-title">PATH / PATTERN SELECTOR</div>
+
+				<div class="form-row">
+					<label class="form-label" for="sel-category">Category:</label>
+					<select id="sel-category" class="runner-select">
+						<option value="Patterns">Patterns (patterns\)</option>
+						<option value="Goto Field">
+							Goto Field (paths\goto_field\)
+						</option>
+						<option value="All Paths">All Paths (paths\)</option>
+					</select>
+				</div>
+
+				<div class="form-row">
+					<label class="form-label" for="sel-file">Select File:</label>
+					<div
+						style="
+							display: flex;
+							gap: 6px;
+							align-items: center;
+							width: 65%;
+						"
+					>
+						<select id="sel-file" class="runner-select" style="flex: 1">
+							<option value="general_booster.ahk">
+								general_booster.ahk
+							</option>
+						</select>
+						<button
+							class="btn-pattern-config"
+							id="btn-runner-pattern-config"
+							title="Pattern Custom Settings"
+							style="
+								display: flex;
+								align-items: center;
+								justify-content: center;
+								height: 26px;
+								width: 26px;
+								background: rgba(255, 255, 255, 0.06);
+								border: 1px solid var(--border-subtle);
+								border-radius: 4px;
+								color: var(--text-dim);
+								cursor: pointer;
+							"
+						>
+							<svg
+								width="13"
+								height="13"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+							>
+								<circle cx="12" cy="12" r="3"></circle>
+								<path
+									d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+								></path>
+							</svg>
+						</button>
+					</div>
+				</div>
+
+				<div class="active-path-box">
+					<span class="path-label">File Path:</span>
+					<span class="path-value" id="lbl-active-path"
+						>patterns\general_booster.ahk</span
+					>
+				</div>
+			</div>
+
+			<div class="card runner-card">
+				<div class="card-title">Simulated Parameters</div>
+
+				<div class="form-row">
+					<label class="form-label" for="sel-field">Target Field:</label>
+					<div class="field-with-dims">
+						<select id="sel-field" class="runner-select">
+							<option value="pepper">Pepper</option>
+							<option value="coconut">Coconut</option>
+							<option value="pinetree">Pine Tree</option>
+							<option value="stump">Stump</option>
+							<option value="rose">Rose</option>
+							<option value="cactus">Cactus</option>
+							<option value="pumpkin">Pumpkin</option>
+							<option value="bamboo">Bamboo</option>
+							<option value="spider">Spider</option>
+							<option value="strawberry">Strawberry</option>
+							<option value="pineapple">Pineapple</option>
+							<option value="clover">Clover</option>
+							<option value="blueflower">Blue Flower</option>
+							<option value="mushroom">Mushroom</option>
+							<option value="dandelion">Dandelion</option>
+							<option value="sunflower">Sunflower</option>
+							<option value="mountaintop">Mountain Top</option>
+						</select>
+						<span class="field-dims-tag" id="lbl-field-dims"
+							>(28x22)</span
+						>
+					</div>
+				</div>
+
+				<div class="grid-params-row">
+					<div class="param-input-group">
+						<span class="param-label">Speed:</span>
+						<input
+							type="number"
+							id="num-speed"
+							class="runner-num-input"
+							min="1"
+							max="100"
+							value="29"
+							step="0.5"
+						/>
+					</div>
+					<div class="param-input-group">
+						<span class="param-label">Size:</span>
+						<input
+							type="number"
+							id="num-size"
+							class="runner-num-input"
+							min="1"
+							max="10"
+							value="1"
+						/>
+					</div>
+					<div class="param-input-group">
+						<span class="param-label">Width:</span>
+						<input
+							type="number"
+							id="num-width"
+							class="runner-num-input"
+							min="1"
+							max="10"
+							value="1"
+						/>
+					</div>
+				</div>
+
+				<div class="grid-params-row">
+					<div class="param-input-group" style="flex: 1.5">
+						<span class="param-label">Sprinkler:</span>
+						<select id="sel-sprinkler-loc" class="runner-select-compact">
+							<option value="Center">Center</option>
+							<option value="Upper Left">Upper Left</option>
+							<option value="Upper Right">Upper Right</option>
+							<option value="Lower Left">Lower Left</option>
+							<option value="Lower Right">Lower Right</option>
+							<option value="None">None</option>
+						</select>
+					</div>
+					<div class="param-input-group">
+						<span class="param-label">Dist:</span>
+						<input
+							type="number"
+							id="num-sprinkler-dist"
+							class="runner-num-input"
+							min="0"
+							max="10"
+							value="1"
+						/>
+					</div>
+				</div>
+
+				<div class="grid-params-row">
+					<div class="param-input-group">
+						<span class="param-label">Cam Rot:</span>
+						<input
+							type="number"
+							id="num-cam-rot"
+							class="runner-num-input"
+							min="0"
+							max="4"
+							value="0"
+						/>
+					</div>
+					<div class="param-input-group">
+						<span class="param-label">Dir:</span>
+						<select id="sel-cam-dir" class="runner-select-compact">
+							<option value="Right">Right</option>
+							<option value="Left">Left</option>
+						</select>
+					</div>
+					<div class="param-input-group">
+						<span class="param-label">Pitch:</span>
+						<input
+							type="number"
+							id="num-cam-pitch"
+							class="runner-num-input"
+							min="0"
+							max="8"
+							value="4"
+						/>
+					</div>
+				</div>
+
+				<div class="divider"></div>
+
+				<div class="toggles-grid">
+					<label class="toggle-row">
+						<input
+							type="checkbox"
+							id="chk-shift-lock"
+							class="runner-checkbox"
+						/>
+						<span class="toggle-text">Shift Lock</span>
+					</label>
+					<label class="toggle-row">
+						<input
+							type="checkbox"
+							id="chk-use-tool"
+							class="runner-checkbox"
+						/>
+						<span class="toggle-text">Use Tool</span>
+					</label>
+					<label class="toggle-row">
+						<input
+							type="checkbox"
+							id="chk-field-setup"
+							class="runner-checkbox"
+						/>
+						<span class="toggle-text">Simulate Setup</span>
+					</label>
+				</div>
+			</div>
+		</div>
+
+		<div class="runner-col right-col">
+			<div class="card runner-card exec-card">
+				<div class="card-title">EXECUTION</div>
+
+				<div class="status-banner">
+					<span class="status-banner-label">STATUS</span>
+					<span
+						class="status-banner-text status-idle"
+						id="lbl-runner-status"
+						>Idle - Ready to run (F2: Pause, F3: Stop)</span
+					>
+				</div>
+
+				<div class="form-row" style="margin-top: 4px">
+					<label class="form-label" for="num-loops">Loops:</label>
+					<div style="display: flex; align-items: center; gap: 6px">
+						<input
+							type="number"
+							id="num-loops"
+							class="runner-num-input"
+							min="0"
+							max="99999"
+							value="1"
+							style="width: 65px"
+						/>
+						<span
+							class="dim-hint"
+							style="color: var(--text-dim); font-size: 10px"
+							>(0 = inf)</span
+						>
+					</div>
+				</div>
+
+				<div class="exec-buttons-grid">
+					<button class="btn-exec-run" id="btn-run-file">
+						<svg
+							width="15"
+							height="15"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+						>
+							<polygon points="5 3 19 12 5 21 5 3"></polygon>
+						</svg>
+						Run File
+					</button>
+					<button class="btn-exec-pause" id="btn-pause-file">
+						<svg
+							width="15"
+							height="15"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+						>
+							<rect x="6" y="4" width="4" height="16"></rect>
+							<rect x="14" y="4" width="4" height="16"></rect>
+						</svg>
+						Pause
+					</button>
+					<button class="btn-exec-stop" id="btn-stop-file">
+						<svg
+							width="15"
+							height="15"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+						>
+							<rect x="4" y="4" width="16" height="16"></rect>
+						</svg>
+						Stop
+					</button>
+				</div>
+
+				<div class="runner-summary-box">
+					<span class="summary-title">Active Parameters</span>
+					<div class="summary-list" id="runner-summary-list"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div
+	id="modal-runner-pattern-config"
+	class="modal-overlay hidden"
+	style="display: none"
+>
+	<div class="buff-modal-card pattern-settings-card" style="max-width: 420px">
+		<div class="buff-modal-header">
+			<span class="buff-modal-title" id="lbl-runner-pattern-settings-title"
+				>Pattern Custom Settings</span
+			>
+			<button class="btn-close-modal" id="btn-close-runner-pattern-modal">
+				✕
+			</button>
+		</div>
+		<div
+			class="pattern-settings-body"
+			id="runner-pattern-settings-form"
+			style="
+				padding: 14px;
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+				max-height: 280px;
+				overflow-y: auto;
+			"
+		></div>
+		<div class="buff-modal-footer">
+			<button
+				class="btn-stat-action"
+				id="btn-cancel-runner-pattern-modal"
+				style="width: auto; padding: 4px 12px"
+			>
+				Cancel
+			</button>
+			<button
+				class="btn-primary-action"
+				id="btn-save-runner-pattern-modal"
+				style="margin-left: auto; width: auto; padding: 4px 16px"
+			>
+				Done
+			</button>
+		</div>
+	</div>
+</div>

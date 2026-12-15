@@ -1,8 +1,39 @@
-﻿settings/
+# Folders
+settings/
 graphs/
 logs/
+.vscode/
+.agents
+__pycache__/
+scratch/
+tests/
+
+# Environment and secrets
+.env
 *.env.*
+*.pem
+*private*.key
+*auth*.txt
+
+# Temp and runtime files
 *.test.*
 *.temp.*
-.vscode/
+*.bak
+*.pid
+*.log
+*.crash
+*.kairos
+*.krs
+
+# Macro specific files
 graph_*.png
+hi.png
+hi.txt
+GumGumMorph.ahk
+
+# other
+directory_tree.txt
+scripts/stat_monitor/StatMonitor (2).ahk
+scripts/stat_monitor/StatMonitor.ahk
+lib/utils/dummy_script.ahk
+sync_all_folders.py

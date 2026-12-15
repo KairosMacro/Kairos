@@ -1,0 +1,90 @@
+<div class="warns-container fade-in">
+	<div class="warns-columns">
+		<div class="warns-col left-col">
+			<div class="warns-section enabled-section">
+				<div class="col-header">
+					<span class="col-title">ENABLED</span>
+					<span class="col-hint">Click to inspect / configure</span>
+				</div>
+				<div class="warns-list enabled-list" id="warns-enabled-list"></div>
+			</div>
+
+			<div class="warns-section disabled-section">
+				<div class="col-header">
+					<span class="col-title">DISABLED</span>
+					<span class="col-hint">Click to enable</span>
+				</div>
+				<div class="warns-grid-disabled" id="warns-disabled-list"></div>
+			</div>
+		</div>
+
+		<div class="warns-col right-col inspector-col">
+			<div class="inspector-header">
+				<span class="card-title">CONFIGURE:</span>
+				<span class="editing-tag none" id="inspector-selected-tag"
+					>None Selected</span
+				>
+			</div>
+
+			<div class="inspector-row">
+				<label class="form-label" for="insp-num-threshold"
+					>Threshold:</label
+				>
+				<div class="threshold-input-wrap">
+					<input
+						type="number"
+						id="insp-num-threshold"
+						class="warn-num-input"
+						min="0"
+						max="1000"
+						value="25"
+					/>
+					<span class="thresh-max-label" id="insp-lbl-max">/ 60 s</span>
+				</div>
+			</div>
+
+			<div class="inspector-row">
+				<label class="form-label" for="insp-vol-slider">Volume:</label>
+				<div class="volume-slider-wrap">
+					<input
+						type="range"
+						id="insp-vol-slider"
+						class="warn-slider"
+						min="0"
+						max="100"
+						value="50"
+					/>
+					<span class="volume-val-badge" id="insp-lbl-vol">50%</span>
+				</div>
+			</div>
+
+			<div class="inspector-row">
+				<label class="toggle-row">
+					<input type="checkbox" id="insp-chk-playonce" />
+					<span class="toggle-text">Play Once (per activation)</span>
+				</label>
+			</div>
+
+			<div class="divider"></div>
+
+			<div class="inspector-sound-section">
+				<label class="form-label">Sound File:</label>
+				<div class="sound-input-row">
+					<input
+						type="text"
+						id="insp-txt-sound"
+						class="sound-path-input"
+						readonly
+						placeholder="Default sound"
+					/>
+					<button class="btn-warn-action" id="insp-btn-browse">
+						Browse
+					</button>
+					<button class="btn-warn-action primary" id="insp-btn-test">
+						Test
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

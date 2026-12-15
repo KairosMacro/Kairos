@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Kairos Macro</title>
+		<link rel="stylesheet" href="shell.css" />
+	</head>
+	<body>
+		<div class="titlebar">
+			<div class="titlebar-drag-region" onmousedown="drag()">KAIROS</div>
+			<div class="titlebar-controls">
+				<button
+					class="window-btn"
+					onclick="minimizeWindow()"
+					title="Minimize"
+				>
+					─
+				</button>
+				<button
+					class="window-btn close"
+					onclick="closeWindow()"
+					title="Close"
+				>
+					✕
+				</button>
+			</div>
+		</div>
+
+		<header class="header-bar">
+			<div class="header-brand">
+				<div class="brand-logo-wrap">
+					<img
+						src="../assets/Images/Kairos.png"
+						alt="Kairos"
+						class="brand-logo-img"
+					/>
+				</div>
+				<div class="brand-info">
+					<h1>Kairos</h1>
+					<span>Orchestrated Perfection</span>
+				</div>
+			</div>
+
+			<div class="header-actions">
+				<div class="account-selector-group">
+					<div
+						class="custom-select-wrap"
+						id="wrap-account-type"
+						style="min-width: 72px"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-account-type"
+							tabindex="0"
+							style="height: 22px; padding: 0 6px"
+						>
+							<span class="custom-select-text" id="text-account-type"
+								>Main</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-account-type"
+							style="min-width: 72px"
+						></div>
+					</div>
+					<select
+						id="AccountType"
+						class="select-account"
+						style="display: none"
+						onchange="onAccountTypeChanged(this.value)"
+					>
+						<option value="Main">Main</option>
+						<option value="Alt">Alt</option>
+					</select>
+				</div>
+
+				<div class="hotkey-btn-group">
+					<button
+						class="hk-btn start"
+						onclick="onMacroAction('Start')"
+						title="Start Macro (F1)"
+					>
+						Start (<span id="lbl_StartHotkey">F1</span>)
+					</button>
+					<button
+						class="hk-btn pause"
+						onclick="onMacroAction('Pause')"
+						title="Pause Macro (F2)"
+					>
+						Pause (<span id="lbl_PauseHotkey">F2</span>)
+					</button>
+					<button
+						class="hk-btn stop"
+						onclick="onMacroAction('Stop')"
+						title="Stop Macro (F3)"
+					>
+						Stop (<span id="lbl_StopHotkey">F3</span>)
+					</button>
+				</div>
+
+				<div class="social-links">
+					<button
+						class="social-btn"
+						onclick="openLink('https://github.com/KairosMacro/Kairos')"
+						title="GitHub"
+					>
+						<svg
+							width="15"
+							height="15"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+						>
+							<path
+								d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+							/>
+						</svg>
+					</button>
+					<button
+						class="social-btn discord"
+						onclick="openLink('https://discord.gg/7Z5e66HQuV')"
+						title="Discord"
+					>
+						<svg
+							width="15"
+							height="15"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+						>
+							<path
+								d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"
+							/>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<div class="subnav-bar">
+			<nav class="subnav-tabs" id="tab-navigation">
+				<button
+					class="tab-btn active"
+					data-feature="home"
+					onclick="switchTab('home', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<path
+							d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+						></path>
+						<polyline points="9 22 9 12 15 12 15 22"></polyline>
+					</svg>
+					<span>Home</span>
+				</button>
+				<button
+					class="tab-btn hidden"
+					id="tab-alt"
+					data-feature="alt"
+					onclick="switchTab('alt', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+						<circle cx="12" cy="7" r="4"></circle>
+					</svg>
+					<span>Alt</span>
+				</button>
+				<button
+					class="tab-btn"
+					id="tab-tracker"
+					data-feature="tracker"
+					onclick="switchTab('tracker', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<circle cx="12" cy="12" r="10"></circle>
+						<line x1="22" y1="12" x2="18" y2="12"></line>
+						<line x1="6" y1="12" x2="2" y2="12"></line>
+						<line x1="12" y1="6" x2="12" y2="2"></line>
+						<line x1="12" y1="22" x2="12" y2="18"></line>
+					</svg>
+					<span>Tracker</span>
+				</button>
+				<button
+					class="tab-btn"
+					id="tab-warns"
+					data-feature="warns"
+					onclick="switchTab('warns', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<path
+							d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+						></path>
+						<line x1="12" y1="9" x2="12" y2="13"></line>
+						<line x1="12" y1="17" x2="12.01" y2="17"></line>
+					</svg>
+					<span>Warnings</span>
+				</button>
+				<button
+					class="tab-btn"
+					id="tab-boost-bar"
+					data-feature="boost_bar"
+					onclick="switchTab('boost_bar', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<polygon
+							points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+						></polygon>
+					</svg>
+					<span>Boost Bar</span>
+				</button>
+				<button
+					class="tab-btn"
+					id="tab-stat-monitor"
+					data-feature="stat_monitor"
+					onclick="switchTab('stat_monitor', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+					</svg>
+					<span>Stat Monitor</span>
+				</button>
+				<button
+					class="tab-btn"
+					id="tab-comms"
+					data-feature="comms"
+					onclick="switchTab('comms', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<path
+							d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+						></path>
+					</svg>
+					<span>Comms</span>
+				</button>
+				<button
+					class="tab-btn hidden"
+					id="tab-path-runner"
+					data-feature="path_runner"
+					onclick="switchTab('path_runner', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<circle cx="12" cy="12" r="10"></circle>
+						<polygon
+							points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"
+						></polygon>
+					</svg>
+					<span>Path Runner</span>
+				</button>
+				<button
+					class="tab-btn"
+					id="tab-macro-settings"
+					data-feature="macro_settings"
+					onclick="switchTab('macro_settings', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<line x1="4" y1="21" x2="4" y2="14"></line>
+						<line x1="4" y1="10" x2="4" y2="3"></line>
+						<line x1="12" y1="21" x2="12" y2="12"></line>
+						<line x1="12" y1="8" x2="12" y2="3"></line>
+						<line x1="20" y1="21" x2="20" y2="16"></line>
+						<line x1="20" y1="12" x2="20" y2="3"></line>
+						<line x1="1" y1="14" x2="7" y2="14"></line>
+						<line x1="9" y1="8" x2="15" y2="8"></line>
+						<line x1="17" y1="16" x2="23" y2="16"></line>
+					</svg>
+					<span>Settings</span>
+				</button>
+				<button
+					class="tab-btn test-harness-tab"
+					id="tab-credits"
+					data-feature="credits"
+					onclick="switchTab('credits', this)"
+				>
+					<svg class="tab-icon" viewBox="0 0 24 24">
+						<circle cx="12" cy="8" r="7"></circle>
+						<polyline
+							points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"
+						></polyline>
+					</svg>
+					<span>Credits</span>
+				</button>
+			</nav>
+		</div>
+
+		<main class="viewport-area">
+			<div id="feature-viewport"></div>
+		</main>
+
+		<footer class="statusbar">
+			<div
+				class="status-group macro-status-clickable"
+				id="btn-macro-status"
+				title="Click to view Macro Activity Log"
+			>
+				<div style="display: flex; align-items: center; gap: 6px">
+					<div class="indicator-dot" id="macro-status-dot"></div>
+					<span id="macro-status-text">Stopped</span>
+				</div>
+			</div>
+			<div
+				class="status-group status-toggled-group"
+				title="Currently enabled macro features"
+			>
+				<span class="status-toggled-prefix">Enabled Features:</span>
+				<span id="lbl_ActiveFeatures" class="status-toggled-list empty"
+					>None</span
+				>
+			</div>
+			<div class="status-group">
+				<span
+					id="version-label"
+					style="
+						color: var(--text-dim);
+						font-family: var(--font-mono);
+						font-size: 10px;
+					"
+					>v1.0.0</span
+				>
+			</div>
+		</footer>
+
+		<div id="toast-container"></div>
+
+		<div
+			id="gpu-warning-pill"
+			class="gpu-warning-pill hidden"
+			onclick="openGpuWarningModal()"
+			title="Click to view warning advice"
+		>
+			<span id="warning-pill-text">⚠️ Warning (Click to view)</span>
+		</div>
+
+		<div
+			id="gpu-warning-modal"
+			class="modal-overlay hidden"
+			style="display: none"
+		>
+			<div
+				class="buff-modal-card"
+				style="
+					max-width: 520px;
+					max-height: 88vh;
+					display: flex;
+					flex-direction: column;
+					overflow: hidden;
+				"
+			>
+				<div class="buff-modal-header" style="flex-shrink: 0">
+					<span
+						class="buff-modal-title"
+						style="
+							color: #f59e0b;
+							display: flex;
+							align-items: center;
+							gap: 6px;
+							font-weight: 700;
+						"
+					>
+						<span>⚠️</span>
+						<span id="warning-modal-title">Display Scale Warning</span>
+					</span>
+					<button
+						class="btn-close-modal"
+						id="btn-close-gpu-modal"
+						onclick="dismissGpuWarning()"
+					>
+						✕
+					</button>
+				</div>
+
+				<div
+					id="advisory-tab-bar"
+					class="advisory-tabs"
+					style="display: none; padding: 0 4px 8px 4px"
+				>
+					<button
+						type="button"
+						class="advisory-tab active"
+						id="tab-btn-scale"
+						onclick="switchAdvisoryTab('scale')"
+					>
+						🔍 Display Scale Warning
+					</button>
+					<button
+						type="button"
+						class="advisory-tab"
+						id="tab-btn-gpu"
+						onclick="switchAdvisoryTab('gpu')"
+					>
+						🖥️ GPU Hardware Warning
+					</button>
+					<button
+						type="button"
+						class="advisory-tab"
+						id="tab-btn-yoffset"
+						onclick="switchAdvisoryTab('yoffset')"
+					>
+						📏 Y-Offset Warning
+					</button>
+					<button
+						type="button"
+						class="advisory-tab"
+						id="tab-btn-all"
+						onclick="switchAdvisoryTab('all')"
+					>
+						📄 View All
+					</button>
+				</div>
+
+				<div
+					style="
+						font-size: 12px;
+						line-height: 1.55;
+						color: #e5e7eb;
+						display: flex;
+						flex-direction: column;
+						gap: 14px;
+						padding: 6px 2px;
+						overflow-y: auto;
+					"
+				>
+					<div
+						id="scale-advisory-section"
+						style="display: flex; flex-direction: column; gap: 10px"
+					>
+						<div
+							class="advisory-section-title"
+							id="scale-section-title"
+							style="
+								display: none;
+								font-weight: 700;
+								color: #f59e0b;
+								font-size: 12px;
+								align-items: center;
+								gap: 6px;
+								padding-bottom: 4px;
+								border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+							"
+						>
+							<span>🔍</span> Display Scale Warning
+						</div>
+						<div>
+							Windows display scaling is set to
+							<strong id="scale-percent-label" style="color: #f59e0b"
+								>125%</strong
+							>
+							(<span
+								id="scale-dpi-label"
+								style="
+									font-family: var(--font-mono);
+									font-size: 11px;
+									color: #d1d5db;
+								"
+								>120 DPI</span
+							>).
+						</div>
+						<div style="color: #d1d5db">
+							Kairos is designed for 100% display scaling. Running at a
+							higher scale will cause detection images not to match
+							anything in Roblox.
+						</div>
+
+						<div
+							class="gpu-guide-box"
+							style="
+								background: rgba(245, 158, 11, 0.05);
+								border: 1px solid rgba(245, 158, 11, 0.25);
+								border-left: 3px solid #f59e0b;
+								padding: 12px 14px;
+								border-radius: 6px;
+								display: flex;
+								flex-direction: column;
+								gap: 9px;
+							"
+						>
+							<div
+								style="
+									font-weight: 700;
+									color: #f59e0b;
+									font-size: 12px;
+								"
+							>
+								Recommended Windows Display Scaling
+							</div>
+
+							<div
+								style="
+									display: flex;
+									flex-direction: column;
+									gap: 7px;
+									font-size: 11.5px;
+									color: #e5e7eb;
+								"
+							>
+								<div>
+									<strong>1. Open Windows Display Settings</strong>
+									<div
+										style="
+											margin-left: 12px;
+											color: #d1d5db;
+											margin-top: 3px;
+											line-height: 1.45;
+										"
+									>
+										&bull; Right-click any empty area on your desktop
+										and select <strong>Display settings</strong>.
+									</div>
+								</div>
+								<div>
+									<strong>2. Set Scale to 100%</strong>
+									<div
+										style="
+											margin-left: 12px;
+											color: #d1d5db;
+											margin-top: 3px;
+											line-height: 1.45;
+										"
+									>
+										&bull; Under
+										<strong>Scale &amp; layout</strong> &rarr;
+										<strong>Scale</strong>, select
+										<strong>100%</strong> from the dropdown menu.
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div
+						id="gpu-advisory-section"
+						style="display: flex; flex-direction: column; gap: 10px"
+					>
+						<div
+							class="advisory-section-title"
+							id="gpu-section-title"
+							style="
+								display: none;
+								font-weight: 700;
+								color: #f59e0b;
+								font-size: 12px;
+								align-items: center;
+								gap: 6px;
+								padding-bottom: 4px;
+								border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+							"
+						>
+							<span>🖥️</span> GPU Hardware Warning
+						</div>
+						<div>
+							An
+							<strong id="gpu-vendor-label" style="color: #f59e0b"
+								>AMD Radeon GPU</strong
+							>
+							was detected (<span
+								id="gpu-name-label"
+								style="
+									font-family: var(--font-mono);
+									font-size: 11px;
+									color: #d1d5db;
+								"
+								>AMD</span
+							>).
+						</div>
+						<div style="color: #d1d5db">
+							AMD Adrenalin has many image processing features enabled by
+							default that can interfere with Kairos' image detection. If
+							you are using an AMD GPU, please double check your settings
+							to ensure that all image processing features are disabled.
+						</div>
+
+						<div
+							class="gpu-guide-box"
+							style="
+								background: rgba(245, 158, 11, 0.05);
+								border: 1px solid rgba(245, 158, 11, 0.25);
+								border-left: 3px solid #f59e0b;
+								padding: 12px 14px;
+								border-radius: 6px;
+								display: flex;
+								flex-direction: column;
+								gap: 9px;
+							"
+						>
+							<div
+								style="
+									font-weight: 700;
+									color: #f59e0b;
+									font-size: 12px;
+								"
+							>
+								Recommended AMD Adrenalin Settings
+							</div>
+
+							<div
+								style="
+									display: flex;
+									flex-direction: column;
+									gap: 7px;
+									font-size: 11.5px;
+									color: #e5e7eb;
+								"
+							>
+								<div>
+									<strong
+										>1. Open AMD Software: Adrenalin Edition</strong
+									>
+								</div>
+								<div>
+									<strong>2. Go to Gaming &gt; Graphics</strong>
+									<div
+										style="
+											margin-left: 12px;
+											color: #d1d5db;
+											margin-top: 3px;
+											line-height: 1.45;
+										"
+									>
+										&bull; Turn <strong>everything off</strong> (Image
+										Sharpening, Anti-Lag, Boost, Super Resolution,
+										etc.).<br />
+										<span style="color: #9ca3af; font-size: 11px"
+											><em
+												>(Note: <strong>Radeon Chill</strong> can
+												remain enabled if you use it to cap your
+												in-game FPS at a lower level).</em
+											></span
+										>
+									</div>
+								</div>
+								<div>
+									<strong>3. Go to Gaming &gt; Display</strong>
+									<div
+										style="
+											margin-left: 12px;
+											color: #d1d5db;
+											margin-top: 3px;
+										"
+									>
+										&bull; Turn
+										<strong>everything off</strong> (Custom Color,
+										Virtual Super Resolution, etc.).
+									</div>
+								</div>
+							</div>
+
+							<div
+								style="
+									border-top: 1px solid rgba(245, 158, 11, 0.15);
+									padding-top: 8px;
+									margin-top: 2px;
+									font-size: 11px;
+									color: #9ca3af;
+									line-height: 1.45;
+								"
+							>
+								<strong style="color: #d1d5db"
+									>App-Specific vs Global Configuration:</strong
+								><br />
+								If you prefer not to change settings globally on your
+								PC, you can configure them specifically for Roblox under
+								<code
+									style="
+										background: rgba(255, 255, 255, 0.06);
+										padding: 1px 5px;
+										border-radius: 3px;
+										font-family: var(--font-mono);
+										font-size: 10.5px;
+										color: #e5e7eb;
+									"
+									>Gaming &gt; Games &gt; Roblox</code
+								>.<br />
+								<span style="color: #d1d5db; font-size: 10.5px"
+									><em>Warning:</em> App-specific profiles hook
+									automatically only with the Microsoft Store version
+									of Roblox. The web browser version requires manual
+									executable configuration and is less reliable. If
+									unsure, applying the global settings above is
+									recommended.</span
+								>
+							</div>
+						</div>
+
+						<div
+							style="font-size: 11px; color: #9ca3af; line-height: 1.45"
+						>
+							Kairos has also automatically applied a
+							<strong style="color: #e5e7eb"
+								>+1 Color Variance Offset</strong
+							>
+							in Macro Settings to handle hardware rounding differences.
+						</div>
+					</div>
+
+					<div
+						id="yoffset-advisory-section"
+						style="display: none; flex-direction: column; gap: 10px"
+					>
+						<div
+							class="advisory-section-title"
+							id="yoffset-section-title"
+							style="
+								display: none;
+								font-weight: 700;
+								color: #f59e0b;
+								font-size: 12px;
+								align-items: center;
+								gap: 6px;
+								padding-bottom: 4px;
+								border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+							"
+						>
+							<span>📏</span> Y-Offset Not Detected
+						</div>
+						<div>
+							Kairos could not automatically detect the top-bar
+							<strong style="color: #f59e0b">Y-Offset</strong> on your Roblox
+							window.
+						</div>
+						<div style="color: #d1d5db">
+							Without a valid Y-Offset, buff icon detection, stat monitoring,
+							and top-bar OCR crops may read the wrong vertical region.
+						</div>
+						<div
+							class="gpu-guide-box"
+							style="
+								background: rgba(245, 158, 11, 0.05);
+								border: 1px solid rgba(245, 158, 11, 0.25);
+								border-left: 3px solid #f59e0b;
+								padding: 12px 14px;
+								border-radius: 6px;
+								display: flex;
+								flex-direction: column;
+								gap: 9px;
+							"
+						>
+							<div style="font-weight: 700; color: #f59e0b; font-size: 12px">
+								How to Fix Y-Offset Detection
+							</div>
+							<div
+								style="
+									display: flex;
+									flex-direction: column;
+									gap: 7px;
+									font-size: 11.5px;
+									color: #e5e7eb;
+								"
+							>
+								<div>
+									<strong>1. Load fully into Bee Swarm Simulator</strong>
+									<div style="margin-left: 12px; color: #d1d5db; margin-top: 3px; line-height: 1.45">
+										&bull; Make sure Roblox is past the loading screen and the top <strong>Pollen</strong> and <strong>Honey</strong> bars are visible.
+									</div>
+								</div>
+								<div>
+									<strong>2. Clear any overlays covering the top bar</strong>
+									<div style="margin-left: 12px; color: #d1d5db; margin-top: 3px; line-height: 1.45">
+										&bull; Ensure menus, tooltips, or Roblox modals aren't covering the top center HUD.
+									</div>
+								</div>
+								<div>
+									<strong>3. Or set a manual Y-Offset</strong>
+									<div style="margin-left: 12px; color: #d1d5db; margin-top: 3px; line-height: 1.45">
+										&bull; If auto-detection still fails, configure a manual Y-Offset in <strong>Macro Settings</strong>.
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div
+					class="buff-modal-footer"
+					style="
+						margin-top: 10px;
+						padding-top: 8px;
+						border-top: 1px solid var(--border-subtle);
+						display: flex;
+						justify-content: flex-end;
+						flex-shrink: 0;
+					"
+				>
+					<button
+						class="btn-primary-action"
+						onclick="dismissGpuWarning()"
+						style="
+							width: auto;
+							padding: 5px 22px;
+							font-size: 12px;
+							font-weight: 600;
+						"
+					>
+						Got it
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div
+			id="modal-macro-log"
+			class="modal-overlay hidden"
+			style="display: none"
+		>
+			<div class="modal-card macro-log-card">
+				<div
+					class="box-header"
+					style="
+						display: flex;
+						align-items: center;
+						justify-content: space-between;
+					"
+				>
+					<span
+						class="box-title"
+						style="
+							font-size: 11px;
+							font-weight: 700;
+							letter-spacing: 0.05em;
+							color: var(--text-dim);
+						"
+						>MACRO ACTIVITY LOG</span
+					>
+					<div
+						class="btn-group-small"
+						style="display: flex; gap: 6px; align-items: center"
+					>
+						<button
+							class="btn-action-small"
+							id="btn-clear-macro-log"
+							style="
+								padding: 2px 8px;
+								font-size: 10px;
+								cursor: pointer;
+								border-radius: 3px;
+								border: 1px solid var(--border-subtle);
+								background: rgba(255, 255, 255, 0.06);
+								color: var(--text-dim);
+							"
+						>
+							Clear
+						</button>
+						<button
+							class="btn-close-modal"
+							id="btn-close-macro-log"
+							style="
+								background: none;
+								border: none;
+								color: var(--text-dim);
+								font-size: 14px;
+								cursor: pointer;
+							"
+						>
+							✕
+						</button>
+					</div>
+				</div>
+				<div
+					class="console-body"
+					id="macro-log-console"
+					style="
+						flex: 1;
+						min-height: 240px;
+						max-height: 380px;
+						overflow-y: auto;
+						background: #090a0f;
+						border-radius: 4px;
+						padding: 8px;
+						font-family: var(--font-mono);
+						font-size: 11px;
+						color: #9ca3af;
+					"
+				>
+					<div
+						class="log-placeholder"
+						style="
+							color: #4b5563;
+							font-style: italic;
+							text-align: center;
+							padding: 20px 0;
+						"
+					>
+						No activity logged yet...
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="bridge.js"></script>
+		<script>
+			function drag() {
+				Bridge.drag();
+			}
+			function minimizeWindow() {
+				Bridge.minimize();
+			}
+			function closeWindow() {
+				Bridge.close();
+			}
+			function openLink(url) {
+				Bridge.openLink(url);
+			}
+
+			let isGpuWarningDismissedThisSession = false;
+			let currentAdvisoryTab = "scale";
+
+			let activeAdvisories = { scale: false, gpu: false, yoffset: false };
+
+			function switchAdvisoryTab(tab) {
+				currentAdvisoryTab = tab;
+				const tabScale = document.getElementById("tab-btn-scale");
+				const tabGpu = document.getElementById("tab-btn-gpu");
+				const tabYOff = document.getElementById("tab-btn-yoffset");
+				const tabAll = document.getElementById("tab-btn-all");
+				const secScale = document.getElementById("scale-advisory-section");
+				const secGpu = document.getElementById("gpu-advisory-section");
+				const secYOff = document.getElementById("yoffset-advisory-section");
+				const titleScale = document.getElementById("scale-section-title");
+				const titleGpu = document.getElementById("gpu-section-title");
+				const titleYOff = document.getElementById("yoffset-section-title");
+
+				if (tabScale) tabScale.classList.toggle("active", tab === "scale");
+				if (tabGpu) tabGpu.classList.toggle("active", tab === "gpu");
+				if (tabYOff) tabYOff.classList.toggle("active", tab === "yoffset");
+				if (tabAll) tabAll.classList.toggle("active", tab === "all");
+
+				const showAll = tab === "all";
+				if (secScale) secScale.style.display = (tab === "scale" || (showAll && activeAdvisories.scale)) ? "flex" : "none";
+				if (secGpu) secGpu.style.display = (tab === "gpu" || (showAll && activeAdvisories.gpu)) ? "flex" : "none";
+				if (secYOff) secYOff.style.display = (tab === "yoffset" || (showAll && activeAdvisories.yoffset)) ? "flex" : "none";
+				if (titleScale) titleScale.style.display = (showAll && activeAdvisories.scale) ? "flex" : "none";
+				if (titleGpu) titleGpu.style.display = (showAll && activeAdvisories.gpu) ? "flex" : "none";
+				if (titleYOff) titleYOff.style.display = (showAll && activeAdvisories.yoffset) ? "flex" : "none";
+			}
+
+			function openGpuWarningModal() {
+				const m = document.getElementById("gpu-warning-modal");
+				if (m) {
+					m.classList.remove("hidden");
+					m.style.display = "flex";
+				}
+				const pill = document.getElementById("gpu-warning-pill");
+				if (pill) {
+					pill.style.display = "none";
+				}
+			}
+
+			function closeGpuWarningModal() {
+				const m = document.getElementById("gpu-warning-modal");
+				if (m) {
+					m.classList.add("hidden");
+					m.style.display = "none";
+				}
+				const pill = document.getElementById("gpu-warning-pill");
+				if (pill && !isGpuWarningDismissedThisSession) {
+					pill.style.display = "flex";
+					pill.classList.remove("hidden");
+				}
+			}
+
+			function dismissGpuWarning() {
+				isGpuWarningDismissedThisSession = true;
+				const m = document.getElementById("gpu-warning-modal");
+				if (m) {
+					m.classList.add("hidden");
+					m.style.display = "none";
+				}
+				const pill = document.getElementById("gpu-warning-pill");
+				if (pill) {
+					pill.classList.add("hidden");
+					pill.style.display = "none";
+				}
+				Bridge.send("macro_settings:update_setting", {
+					section: "detection",
+					key: "gpu_warning_dismissed",
+					value: 1,
+				}).catch(() => {});
+			}
+
+			async function switchTab(featureName, tabEl) {
+				if (!tabEl)
+					tabEl = document.querySelector(
+						`.tab-btn[data-feature="${featureName}"]`,
+					);
+				const viewport = document.getElementById("feature-viewport");
+				if (
+					Bridge.activeFeatureName === featureName &&
+					viewport &&
+					viewport.firstElementChild &&
+					tabEl &&
+					tabEl.classList.contains("active")
+				) {
+					return;
+				}
+
+				const allTabs = Array.from(
+					document.querySelectorAll("#tab-navigation .tab-btn"),
+				);
+				const prevBtn = document.querySelector(
+					"#tab-navigation .tab-btn.active",
+				);
+				const prevIdx = prevBtn ? allTabs.indexOf(prevBtn) : -1;
+				const nextIdx = tabEl ? allTabs.indexOf(tabEl) : -1;
+				const direction =
+					prevIdx !== -1 && nextIdx !== -1 && prevIdx !== nextIdx
+						? nextIdx > prevIdx
+							? 1
+							: -1
+						: 0;
+
+				document
+					.querySelectorAll(".tab-btn")
+					.forEach((btn) => btn.classList.remove("active"));
+				if (tabEl) tabEl.classList.add("active");
+
+				await Bridge.mountFeature(featureName, "#feature-viewport", {
+					direction,
+				});
+			}
+
+			async function onAccountTypeChanged(newType) {
+				window.accountTypeDropdown?.syncSelection();
+				updateSubnavTabs(newType);
+
+				const activeTabBtn = document.querySelector(".tab-btn.active");
+				if (activeTabBtn && activeTabBtn.classList.contains("hidden")) {
+					await switchTab("home");
+				}
+
+				const dot = document.getElementById("macro-status-dot");
+				const text = document.getElementById("macro-status-text");
+				if (dot) {
+					dot.style.backgroundColor = "#6b7280";
+					dot.style.boxShadow = "none";
+				}
+				if (text) text.innerText = "Stopped";
+
+				await Bridge.send("home:set_account_type", {
+					account_type: newType,
+				}).catch(() => {});
+				Bridge.logMacro(`Account role switched to: ${newType}`);
+				Bridge.toast(`Account type set to ${newType}`, "info");
+			}
+
+			function updateSubnavTabs(accountType) {
+				const isMain = accountType === "Main";
+				const tabAlt = document.getElementById("tab-alt");
+				const tabTracker = document.getElementById("tab-tracker");
+				const tabWarns = document.getElementById("tab-warns");
+				const tabStatMonitor = document.getElementById("tab-stat-monitor");
+				const tabPathRunner = document.getElementById("tab-path-runner");
+
+				const isAdvanced =
+					Bridge.getState("macro_settings", "advanced_mode", 0) == 1 ||
+					Bridge.getState("settings", "advanced_mode", 0) == 1;
+
+				if (tabAlt) tabAlt.classList.toggle("hidden", isMain);
+				if (tabTracker) tabTracker.classList.toggle("hidden", !isMain);
+				if (tabWarns) tabWarns.classList.toggle("hidden", !isMain);
+				if (tabStatMonitor)
+					tabStatMonitor.classList.toggle("hidden", !isMain);
+				if (tabPathRunner)
+					tabPathRunner.classList.toggle("hidden", !isAdvanced);
+			}
+			window.updateSubnavTabs = updateSubnavTabs;
+
+			async function onMacroAction(actionName) {
+				try {
+					await Bridge.send(`macro:${actionName.toLowerCase()}`, {});
+					Bridge.toast(`Macro ${actionName} triggered`, "info");
+
+					const dot = document.getElementById("macro-status-dot");
+					const text = document.getElementById("macro-status-text");
+					const acct = Bridge.getState("home", "account_type", "Main");
+
+					if (actionName === "Start") {
+						if (dot) {
+							dot.style.backgroundColor = "#10b981";
+							dot.style.boxShadow = "none";
+						}
+						if (text) text.innerText = "Running";
+						Bridge.logMacro(`Macro started (${acct} mode)`);
+					} else if (actionName === "Pause") {
+						if (dot) {
+							dot.style.backgroundColor = "#f59e0b";
+							dot.style.boxShadow = "none";
+						}
+						if (text) text.innerText = "Paused";
+						Bridge.logMacro("Macro paused");
+					} else if (actionName === "Stop") {
+						if (dot) {
+							dot.style.backgroundColor = "#6b7280";
+							dot.style.boxShadow = "none";
+						}
+						if (text) text.innerText = "Stopped";
+						Bridge.logMacro("Macro stopped");
+					}
+				} catch (err) {
+					Bridge.toast(err.message, "error");
+				}
+			}
+
+			function openMacroLogModal() {
+				const modal = document.getElementById("modal-macro-log");
+				if (modal) {
+					modal.classList.remove("hidden");
+					modal.style.display = "flex";
+					const consoleEl = document.getElementById("macro-log-console");
+					if (consoleEl) consoleEl.scrollTop = consoleEl.scrollHeight;
+				}
+			}
+
+			function closeMacroLogModal() {
+				const modal = document.getElementById("modal-macro-log");
+				if (modal) {
+					modal.classList.add("hidden");
+					modal.style.display = "none";
+				}
+			}
+
+			document.addEventListener("DOMContentLoaded", async () => {
+				document
+					.getElementById("btn-macro-status")
+					?.addEventListener("click", openMacroLogModal);
+				document
+					.getElementById("btn-close-macro-log")
+					?.addEventListener("click", closeMacroLogModal);
+				document
+					.getElementById("btn-clear-macro-log")
+					?.addEventListener("click", () => {
+						Bridge.clearMacroLogs();
+						Bridge.toast("Macro log history cleared", "info");
+					});
+
+				const modalMacro = document.getElementById("modal-macro-log");
+				if (modalMacro) {
+					modalMacro.addEventListener("click", (e) => {
+						if (e.target === modalMacro) closeMacroLogModal();
+					});
+				}
+
+				const modalGpu = document.getElementById("gpu-warning-modal");
+				if (modalGpu) {
+					modalGpu.addEventListener("click", (e) => {
+						if (e.target === modalGpu) closeGpuWarningModal();
+					});
+				}
+
+				document.addEventListener("mousedown", (e) => {
+					if (e.button !== 0) return;
+
+					if (
+						e.target.closest(
+							'button, input, select, textarea, a, .tab-btn, .buff-tab-btn, .buff-tile, .item-drag-box, [draggable="true"], .window-btn, .social-btn, .brand-logo-img',
+						)
+					) {
+						return;
+					}
+
+					if (
+						e.target.closest(
+							".titlebar, .titlebar-drag-region, .buff-modal-header, .modal-header, .buff-modal-title",
+						)
+					) {
+						Bridge.drag();
+						return;
+					}
+				});
+
+				window.addEventListener("keydown", (e) => {
+					if (e.key === "Escape") {
+						if (modalMacro && modalMacro.style.display !== "none")
+							closeMacroLogModal();
+						if (modalGpu && modalGpu.style.display !== "none")
+							closeGpuWarningModal();
+					}
+				});
+
+				const ready = await Bridge.init();
+				if (ready) {
+					sessionStorage.removeItem("kairos_auto_reloads");
+					Bridge.logMacro("Kairos Macro initialized - ready");
+
+					const applyGpuWarningState = (slice) => {
+						if (!slice) return;
+						const pill = document.getElementById("gpu-warning-pill");
+						const pillText = document.getElementById("warning-pill-text");
+						const modalTitle = document.getElementById(
+							"warning-modal-title",
+						);
+						const tabBar = document.getElementById("advisory-tab-bar");
+						const gpuSec = document.getElementById(
+							"gpu-advisory-section",
+						);
+						const scaleSec = document.getElementById(
+							"scale-advisory-section",
+						);
+						const yoffSec = document.getElementById(
+							"yoffset-advisory-section",
+						);
+						const titleScale = document.getElementById(
+							"scale-section-title",
+						);
+						const titleGpu = document.getElementById("gpu-section-title");
+						const titleYOff = document.getElementById("yoffset-section-title");
+						const tabScaleBtn = document.getElementById("tab-btn-scale");
+						const tabGpuBtn = document.getElementById("tab-btn-gpu");
+						const tabYOffBtn = document.getElementById("tab-btn-yoffset");
+
+						const isGpuDismissed =
+							isGpuWarningDismissedThisSession ||
+							Number(slice.gpu_warning_dismissed || 0) === 1;
+						const hasGpuWarn =
+							Boolean(slice.gpu_warning) && !isGpuDismissed;
+						const hasScaleWarn = Boolean(slice.scale_warning);
+						const hasYOffsetWarn = Boolean(slice.y_offset_warning);
+						activeAdvisories = { scale: hasScaleWarn, gpu: hasGpuWarn, yoffset: hasYOffsetWarn };
+						const warnCount = (hasGpuWarn ? 1 : 0) + (hasScaleWarn ? 1 : 0) + (hasYOffsetWarn ? 1 : 0);
+
+						if (pill) {
+							pill.onclick = openGpuWarningModal;
+							if (warnCount > 0) {
+								pill.classList.remove("hidden");
+								pill.style.display = "flex";
+							} else {
+								pill.classList.add("hidden");
+								pill.style.display = "none";
+							}
+						}
+
+						if (tabScaleBtn) tabScaleBtn.style.display = hasScaleWarn ? "inline-flex" : "none";
+						if (tabGpuBtn) tabGpuBtn.style.display = hasGpuWarn ? "inline-flex" : "none";
+						if (tabYOffBtn) tabYOffBtn.style.display = hasYOffsetWarn ? "inline-flex" : "none";
+
+						if (warnCount >= 2) {
+							if (modalTitle)
+								modalTitle.textContent = "Hardware & Display Warnings";
+							if (pillText)
+								pillText.textContent = `⚠️ System Warnings (${warnCount})`;
+							if (tabBar) tabBar.style.display = "flex";
+							const fallbackTab = hasScaleWarn ? "scale" : (hasGpuWarn ? "gpu" : "yoffset");
+							const nextTab = (currentAdvisoryTab === "all" || activeAdvisories[currentAdvisoryTab]) ? currentAdvisoryTab : fallbackTab;
+							switchAdvisoryTab(nextTab);
+						} else if (hasYOffsetWarn) {
+							if (modalTitle)
+								modalTitle.textContent = "Y-Offset Not Detected";
+							if (pillText)
+								pillText.textContent = "⚠️ Y-Offset Not Detected";
+							if (tabBar) tabBar.style.display = "none";
+							if (yoffSec) yoffSec.style.display = "flex";
+							if (scaleSec) scaleSec.style.display = "none";
+							if (gpuSec) gpuSec.style.display = "none";
+							if (titleScale) titleScale.style.display = "none";
+							if (titleGpu) titleGpu.style.display = "none";
+							if (titleYOff) titleYOff.style.display = "none";
+						} else if (hasScaleWarn) {
+							if (modalTitle)
+								modalTitle.textContent = "Display Scale Warning";
+							if (pillText)
+								pillText.textContent = "⚠️ Display Scale Warning";
+							if (tabBar) tabBar.style.display = "none";
+							if (scaleSec) scaleSec.style.display = "flex";
+							if (gpuSec) gpuSec.style.display = "none";
+							if (yoffSec) yoffSec.style.display = "none";
+							if (titleScale) titleScale.style.display = "none";
+							if (titleGpu) titleGpu.style.display = "none";
+							if (titleYOff) titleYOff.style.display = "none";
+						} else if (hasGpuWarn) {
+							if (modalTitle)
+								modalTitle.textContent = "GPU Hardware Warning";
+							if (pillText)
+								pillText.textContent = "⚠️ GPU Hardware Warning";
+							if (tabBar) tabBar.style.display = "none";
+							if (gpuSec) gpuSec.style.display = "flex";
+							if (scaleSec) scaleSec.style.display = "none";
+							if (yoffSec) yoffSec.style.display = "none";
+							if (titleScale) titleScale.style.display = "none";
+							if (titleGpu) titleGpu.style.display = "none";
+							if (titleYOff) titleYOff.style.display = "none";
+						} else {
+							if (tabBar) tabBar.style.display = "none";
+							if (gpuSec) gpuSec.style.display = "none";
+							if (scaleSec) scaleSec.style.display = "none";
+							if (yoffSec) yoffSec.style.display = "none";
+						}
+
+						const nameLabel = document.getElementById("gpu-name-label");
+						if (nameLabel && slice.gpu_name)
+							nameLabel.textContent = slice.gpu_name;
+						const vendorLabel =
+							document.getElementById("gpu-vendor-label");
+						if (vendorLabel && slice.gpu_vendor)
+							vendorLabel.textContent = `${slice.gpu_vendor} GPU`;
+
+						const scaleLabel = document.getElementById(
+							"scale-percent-label",
+						);
+						if (scaleLabel && slice.screen_scale)
+							scaleLabel.textContent = `${slice.screen_scale}%`;
+						const dpiLabel = document.getElementById("scale-dpi-label");
+						if (dpiLabel && slice.screen_dpi)
+							dpiLabel.textContent = `${slice.screen_dpi} DPI`;
+					};
+
+					Bridge.onState("system", applyGpuWarningState);
+					applyGpuWarningState(Bridge.getState("system"));
+
+					const applyModulesReadyState = (slice) => {
+						if (!slice) return;
+						const ready = Number(slice.modules_ready ?? 1) === 1;
+						const progress = slice.modules_progress || "";
+						const viewport = document.getElementById("feature-viewport");
+						const actions = document.querySelector(".header-actions");
+						const dot = document.getElementById("macro-status-dot");
+						const text = document.getElementById("macro-status-text");
+
+						if (viewport)
+							viewport.classList.toggle("initializing-lock", !ready);
+						if (actions)
+							actions.classList.toggle("initializing-lock", !ready);
+
+						if (!ready) {
+							if (dot) {
+								dot.classList.add("initializing");
+								dot.style.boxShadow = "none";
+							}
+							if (text)
+								text.innerText = progress
+									? `Initializing (${progress})...`
+									: "Initializing...";
+						} else {
+							if (dot) dot.classList.remove("initializing");
+							const homeSlice = Bridge.getState("home") || {};
+							const isRunning = Number(homeSlice.is_running || 0) === 1;
+							const isPaused = Number(homeSlice.is_paused || 0) === 1;
+							if (!isRunning && dot && text) {
+								dot.style.backgroundColor = "#6b7280";
+								dot.style.boxShadow = "none";
+								text.innerText = "Stopped";
+							} else if (isRunning && isPaused && dot && text) {
+								dot.style.backgroundColor = "#f59e0b";
+								dot.style.boxShadow = "none";
+								text.innerText = "Paused";
+							} else if (isRunning && dot && text) {
+								dot.style.backgroundColor = "#10b981";
+								dot.style.boxShadow = "none";
+								text.innerText = "Running";
+							}
+						}
+					};
+
+					Bridge.onState("system", applyModulesReadyState);
+					applyModulesReadyState(Bridge.getState("system"));
+
+					const wrapAcc = document.getElementById("wrap-account-type");
+					const accSelect = document.getElementById("AccountType");
+					if (
+						wrapAcc &&
+						accSelect &&
+						typeof Bridge.setupCustomDropdown === "function"
+					) {
+						window.accountTypeDropdown = Bridge.setupCustomDropdown(
+							wrapAcc,
+							accSelect,
+							{ syncOnInit: true },
+						);
+					}
+
+					const initAccountType = Bridge.getState(
+						"home",
+						"account_type",
+						"Main",
+					);
+					if (accSelect) {
+						accSelect.value = initAccountType;
+						window.accountTypeDropdown?.syncSelection();
+					}
+					updateSubnavTabs(initAccountType);
+
+					Bridge.onState("home", (slice) => {
+						const dot = document.getElementById("macro-status-dot");
+						const text = document.getElementById("macro-status-text");
+						if (!dot || !text) return;
+						if (
+							Number(Bridge.getState("system", "modules_ready", 1)) !== 1
+						)
+							return;
+						dot.classList.remove("initializing");
+						const isRunning = Number(slice.is_running || 0) === 1;
+						const isPaused = Number(slice.is_paused || 0) === 1;
+						if (isRunning && !isPaused) {
+							dot.style.backgroundColor = "#10b981";
+							dot.style.boxShadow = "none";
+							text.innerText = "Running";
+						} else if (isRunning && isPaused) {
+							dot.style.backgroundColor = "#f59e0b";
+							dot.style.boxShadow = "none";
+							text.innerText = "Paused";
+						} else if (!isRunning) {
+							dot.style.backgroundColor = "#6b7280";
+							dot.style.boxShadow = "none";
+							text.innerText = "Stopped";
+						}
+					});
+
+					await switchTab(
+						"home",
+						document.querySelector('[data-feature="home"]'),
+					);
+					Bridge.send("system:ui_ready", {}).catch(() => {});
+					Bridge.preloadFeatures([
+						"alt",
+						"tracker",
+						"warns",
+						"boost_bar",
+						"stat_monitor",
+						"comms",
+						"path_runner",
+						"macro_settings",
+						"credits",
+					]);
+				} else {
+					const reloadCount = parseInt(
+						sessionStorage.getItem("kairos_auto_reloads") || "0",
+						10,
+					);
+					if (reloadCount < 2) {
+						sessionStorage.setItem(
+							"kairos_auto_reloads",
+							reloadCount + 1,
+						);
+						const text = document.getElementById("macro-status-text");
+						if (text) text.innerText = "Connecting...";
+						window.location.reload();
+						return;
+					}
+
+					sessionStorage.removeItem("kairos_auto_reloads");
+					const dot = document.getElementById("macro-status-dot");
+					const text = document.getElementById("macro-status-text");
+					if (dot) dot.style.backgroundColor = "#ef4444";
+					if (text) {
+						text.innerText = "Offline (Click to retry)";
+						text.style.cursor = "pointer";
+						text.onclick = () => window.location.reload();
+					}
+					const viewport = document.getElementById("feature-viewport");
+					if (viewport && !viewport.firstElementChild) {
+						viewport.innerHTML = `
+                        <div class="feature-error-card" style="margin: 40px auto; max-width: 400px; text-align: center;">
+                            <div class="error-title">Waiting for Core Process</div>
+                            <div class="error-detail" style="margin: 8px 0 16px;">The macro interface is establishing connection with AutoHotkey.</div>
+                            <button class="btn btn-secondary" onclick="window.location.reload()">Retry Connection</button>
+                        </div>
+                    `;
+					}
+				}
+			});
+		</script>
+	</body>
+</html>

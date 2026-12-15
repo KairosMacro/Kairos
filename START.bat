@@ -1,11 +1,13 @@
 @echo off
-cd %~dp0
 
-rem https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands
+REM implement auto-extraction if the script is run from a zip file (exporting to desktop), ask for permission from the user to extract.
+REM if the user agrees, extract the zip file to the desktop and run the script from there. If the user declines, exit the script.
 
-if exist "scripts\Main.ahk" (
-	if exist "scripts\executables\AutoHotkey64.exe" (
-		start "" "%~dp0scripts\executables\AutoHotkey64.exe" "%~dp0scripts\Main.ahk"
+cd /d "%~dp0"
+
+if exist "scripts\kairos_macro.ahk" (
+	if exist "scripts\bin\AutoHotkey64.exe" (
+		start "" "%~dp0scripts\bin\AutoHotkey64.exe" "%~dp0scripts\kairos_macro.ahk"
 		exit
 	)
 )

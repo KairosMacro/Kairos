@@ -1,0 +1,802 @@
+<div class="alt-container fade-in">
+	<div class="alt-col">
+		<div class="section-title">ALT SETTINGS</div>
+
+		<div class="card alt-card">
+			<div class="input-row">
+				<span class="input-label">MoveSpeed:</span>
+				<input
+					type="text"
+					id="num-alt-movespeed"
+					class="alt-input-sm"
+					value="29"
+				/>
+			</div>
+
+			<div class="input-row">
+				<span class="input-label">Hive Slot:</span>
+				<div class="hive-slot-wrap">
+					<div
+						class="hive-slot-track"
+						id="hive-slot-track"
+						title="Hive Slots (BSS Order: 6 Left to 1 Right)"
+					>
+						<div class="hive-track-rail"></div>
+						<div class="hive-slot-notches">
+							<div class="hive-slot-notch" data-slot="6">
+								<span class="notch-tick"></span
+								><span class="notch-label">6</span>
+							</div>
+							<div class="hive-slot-notch" data-slot="5">
+								<span class="notch-tick"></span
+								><span class="notch-label">5</span>
+							</div>
+							<div class="hive-slot-notch" data-slot="4">
+								<span class="notch-tick"></span
+								><span class="notch-label">4</span>
+							</div>
+							<div class="hive-slot-notch" data-slot="3">
+								<span class="notch-tick"></span
+								><span class="notch-label">3</span>
+							</div>
+							<div class="hive-slot-notch" data-slot="2">
+								<span class="notch-tick"></span
+								><span class="notch-label">2</span>
+							</div>
+							<div class="hive-slot-notch" data-slot="1">
+								<span class="notch-tick"></span
+								><span class="notch-label">1</span>
+							</div>
+						</div>
+						<div class="hive-dot-track">
+							<div class="hive-slot-dot" id="hive-slot-dot"></div>
+						</div>
+					</div>
+					<span class="volume-val-badge" id="lbl-alt-hive-slot"
+						>Slot 1</span
+					>
+					<input type="hidden" id="num-alt-hive-slot" value="1" />
+				</div>
+			</div>
+
+			<div class="input-row">
+				<span class="input-label">Alt Number:</span>
+				<div class="volume-slider-wrap">
+					<input
+						type="range"
+						id="range-alt-number"
+						class="warn-slider"
+						min="1"
+						max="10"
+						step="1"
+						value="1"
+					/>
+					<span class="volume-val-badge" id="lbl-alt-number">Alt 1</span>
+					<input type="hidden" id="num-alt-number" value="1" />
+				</div>
+			</div>
+
+			<div class="divider"></div>
+
+			<div class="alt-checkbox-grid">
+				<label class="alt-chk-label">
+					<input
+						type="checkbox"
+						id="chk-alt-shift-lock"
+						class="alt-checkbox"
+					/>
+					<span>Shift Lock</span>
+				</label>
+				<label class="alt-chk-label">
+					<input
+						type="checkbox"
+						id="chk-alt-drift-comp"
+						class="alt-checkbox"
+					/>
+					<span>Field Drift Compensation</span>
+				</label>
+				<label class="alt-chk-label">
+					<input
+						type="checkbox"
+						id="chk-alt-claim-hive"
+						class="alt-checkbox"
+					/>
+					<span>Auto-Claim Hive</span>
+				</label>
+				<label class="alt-chk-label">
+					<input
+						type="checkbox"
+						id="chk-alt-ignore-inactive"
+						class="alt-checkbox"
+					/>
+					<span>Ignore Inactive Honey</span>
+				</label>
+				<label class="alt-chk-label">
+					<input
+						type="checkbox"
+						id="chk-alt-use-tool"
+						class="alt-checkbox"
+					/>
+					<span>Use Gather Tool</span>
+				</label>
+			</div>
+
+			<div class="divider"></div>
+
+			<div class="field-col">
+				<span class="input-label-sm">Priv Server:</span>
+				<input
+					type="text"
+					id="txt-alt-priv-server"
+					class="alt-input-full"
+					placeholder="https://www.roblox.com/games/..."
+				/>
+			</div>
+
+			<button class="btn-alt-test-join" id="btn-alt-test-join">
+				Test Join Private Server
+			</button>
+		</div>
+	</div>
+
+	<div class="alt-col">
+		<div class="section-title section-title-with-actions">
+			<span>FIELD SETTINGS</span>
+			<div class="btn-group-small">
+				<button class="btn-action-small" id="btn-copy-field">Copy</button>
+				<button class="btn-action-small" id="btn-paste-field">Paste</button>
+			</div>
+		</div>
+
+		<div class="card alt-card">
+			<div class="field-pattern-row">
+				<div class="field-item">
+					<span class="field-label">Field:</span>
+					<div
+						class="custom-select-wrap"
+						id="wrap-alt-field"
+						style="min-width: 116px"
+					>
+						<div
+							class="custom-select-trigger"
+							id="trigger-alt-field"
+							tabindex="0"
+						>
+							<img
+								class="custom-select-icon"
+								id="icon-alt-field"
+								src="../assets/packs/default/buff_icons/sunflower.png"
+								alt=""
+							/>
+							<span class="custom-select-text" id="text-alt-field"
+								>Sunflower</span
+							>
+							<span class="custom-select-arrow">▾</span>
+						</div>
+						<div
+							class="custom-select-menu hidden"
+							id="menu-alt-field"
+							style="width: 165px"
+						></div>
+					</div>
+					<select
+						id="sel-alt-field"
+						class="alt-select field-select"
+						style="display: none"
+					>
+						<option value="sunflower">Sunflower</option>
+						<option value="dandelion">Dandelion</option>
+						<option value="mushroom">Mushroom</option>
+						<option value="blueflower">Blue Flower</option>
+						<option value="clover">Clover</option>
+						<option value="strawberry">Strawberry</option>
+						<option value="spider">Spider</option>
+						<option value="bamboo">Bamboo</option>
+						<option value="pineapple">Pineapple</option>
+						<option value="stump">Stump</option>
+						<option value="cactus">Cactus</option>
+						<option value="pumpkin">Pumpkin</option>
+						<option value="pinetree">Pine Tree</option>
+						<option value="rose">Rose</option>
+						<option value="mountaintop">Mountain Top</option>
+						<option value="pepper">Pepper</option>
+						<option value="coconut">Coconut</option>
+					</select>
+				</div>
+
+				<div class="pattern-item">
+					<span class="pattern-label">Pattern:</span>
+					<div class="pattern-input-group">
+						<div
+							class="custom-select-wrap"
+							id="wrap-alt-pattern"
+							style="flex: 1; min-width: 0"
+						>
+							<div
+								class="custom-select-trigger"
+								id="trigger-alt-pattern"
+								tabindex="0"
+							>
+								<span class="custom-select-text" id="text-alt-pattern"
+									>Loading...</span
+								>
+								<span class="custom-select-arrow">▾</span>
+							</div>
+							<div
+								class="custom-select-menu hidden"
+								id="menu-alt-pattern"
+								style="width: 100%"
+							></div>
+						</div>
+						<select
+							id="sel-alt-pattern"
+							class="alt-select pattern-select"
+							style="display: none"
+						></select>
+						<button
+							class="btn-pattern-config"
+							id="btn-pattern-config"
+							title="Pattern Custom Settings"
+						>
+							<svg
+								width="13"
+								height="13"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+							>
+								<circle cx="12" cy="12" r="3"></circle>
+								<path
+									d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+								></path>
+							</svg>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="dual-row" style="gap: 10px; align-items: center;">
+				<div class="dual-item" style="flex: 0 0 auto; gap: 6px;">
+					<span class="dual-label">Size:</span>
+					<input
+						type="number"
+						id="num-alt-size"
+						class="alt-input-sm"
+						min="1"
+						max="10"
+						value="1"
+					/>
+				</div>
+				<div class="dual-item" style="flex: 0 0 auto; gap: 6px;">
+					<span class="dual-label">Width:</span>
+					<input
+						type="number"
+						id="num-alt-width"
+						class="alt-input-sm"
+						min="1"
+						max="10"
+						value="1"
+					/>
+				</div>
+				<label class="alt-chk-label" style="margin-left: auto; white-space: nowrap;">
+					<input
+						type="checkbox"
+						id="chk-alt-pattern-run-sync"
+						class="alt-checkbox"
+					/>
+					<span>Pattern Run Sync</span>
+				</label>
+			</div>
+
+			<div class="sprinkler-row">
+				<span class="sprinkler-label">Sprinkler:</span>
+				<div class="sprinkler-controls-group">
+					<div
+						class="axis-stepper"
+						id="stepper-sprinkler-y"
+						title="Up / Down Offset"
+					>
+						<button
+							class="axis-step-btn"
+							id="btn-step-y-down"
+							title="Down"
+						>
+							▼
+						</button>
+						<span class="axis-badge" id="lbl-sprinkler-y">— 0</span>
+						<button class="axis-step-btn" id="btn-step-y-up" title="Up">
+							▲
+						</button>
+					</div>
+
+					<div
+						class="axis-stepper"
+						id="stepper-sprinkler-x"
+						title="Left / Right Offset"
+					>
+						<button
+							class="axis-step-btn"
+							id="btn-step-x-left"
+							title="Left"
+						>
+							◀
+						</button>
+						<span class="axis-badge" id="lbl-sprinkler-x">— 0</span>
+						<button
+							class="axis-step-btn"
+							id="btn-step-x-right"
+							title="Right"
+						>
+							▶
+						</button>
+					</div>
+
+					<button
+						class="btn-field-preview"
+						id="btn-open-field-preview"
+						title="Open Interactive Field Preview"
+					>
+						<svg
+							class="preview-icon"
+							viewBox="0 0 24 24"
+							width="13"
+							height="13"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<rect x="3" y="3" width="18" height="18" rx="2" />
+							<path d="M3 9h18M9 21V9" />
+						</svg>
+						<span>Field Preview</span>
+					</button>
+				</div>
+
+				<input type="hidden" id="num-alt-sprinkler-y" value="0" />
+				<input type="hidden" id="num-alt-sprinkler-x" value="0" />
+			</div>
+
+			<div class="camera-control-section">
+				<div class="camera-section-header">
+					<span class="camera-section-title">CAMERA DIRECTION & TILT</span>
+				</div>
+
+				<div class="camera-widgets-row">
+					<div class="camera-widget-card" id="camera-rot-widget">
+						<div class="widget-top-label">
+							<span class="widget-title">Direction</span>
+							<span class="widget-value-badge" id="lbl-rot-value"
+								>0 (Forward)</span
+							>
+						</div>
+						<div class="dial-container">
+							<svg
+								class="rot-dial-svg"
+								viewBox="0 0 100 100"
+								id="rot-dial-svg"
+							>
+								<circle
+									cx="50"
+									cy="50"
+									r="30"
+									class="dial-orbit-track"
+								/>
+
+								<line
+									id="rot-sight-line"
+									x1="50"
+									y1="80"
+									x2="50"
+									y2="50"
+									class="dial-sight-line"
+								/>
+
+								<g class="dial-ticks-group" id="rot-ticks-group"></g>
+
+								<g id="rot-player-icon" transform="translate(50, 50)">
+									<path
+										d="M 0,-7.5 L 3.8,-1 L 1.4,-1 L 1.4,5 L -1.4,5 L -1.4,-1 L -3.8,-1 Z"
+										fill="#e2e8f0"
+										stroke="#18191c"
+										stroke-width="0.8"
+										stroke-linejoin="round"
+									/>
+								</g>
+
+								<g
+									id="rot-camera-handle"
+									class="camera-handle"
+									transform="translate(50, 80)"
+								>
+									<circle
+										cx="0"
+										cy="1"
+										r="10"
+										fill="transparent"
+										class="cam-hitbox"
+									/>
+									<rect
+										x="-4"
+										y="-1"
+										width="8"
+										height="7"
+										rx="1"
+										class="cam-body"
+									/>
+									<polygon
+										points="-2.5,-1 -4.5,-5 4.5,-5 2.5,-1"
+										class="cam-lens"
+									/>
+									<line
+										x1="-4"
+										y1="-5"
+										x2="4"
+										y2="-5"
+										class="cam-lens-rim"
+									/>
+								</g>
+							</svg>
+						</div>
+					</div>
+
+					<div class="camera-widget-card" id="camera-pitch-widget">
+						<div class="widget-top-label">
+							<span class="widget-title">Tilt</span>
+							<span class="widget-value-badge" id="lbl-pitch-value"
+								>0 (Default)</span
+							>
+						</div>
+						<div class="dial-container">
+							<svg
+								class="pitch-dial-svg"
+								viewBox="0 0 100 100"
+								id="pitch-dial-svg"
+							>
+								<g id="pitch-player-icon" transform="translate(34, 50)">
+									<line
+										x1="0"
+										y1="20"
+										x2="0"
+										y2="-18"
+										stroke="#9ca3af"
+										stroke-width="2"
+										stroke-linecap="round"
+									/>
+									<polygon
+										points="0,-23 -3.5,-16 3.5,-16"
+										fill="#e2e8f0"
+										stroke="#1f2937"
+										stroke-width="0.6"
+									/>
+									<line
+										x1="-4"
+										y1="20"
+										x2="4"
+										y2="20"
+										stroke="#64748b"
+										stroke-width="1.5"
+										stroke-linecap="round"
+									/>
+								</g>
+
+								<line
+									id="pitch-sight-line"
+									x1="70"
+									y1="50"
+									x2="34"
+									y2="50"
+									class="dial-sight-line"
+								/>
+
+								<path id="pitch-arc-track" class="dial-orbit-track" />
+
+								<g class="dial-ticks-group" id="pitch-ticks-group"></g>
+
+								<g
+									id="pitch-camera-handle"
+									class="camera-handle"
+									transform="translate(70, 50)"
+								>
+									<circle
+										cx="0"
+										cy="1"
+										r="10"
+										fill="transparent"
+										class="cam-hitbox"
+									/>
+									<rect
+										x="-4"
+										y="-1"
+										width="8"
+										height="7"
+										rx="1"
+										class="cam-body"
+									/>
+									<polygon
+										points="-2.5,-1 -4.5,-5 4.5,-5 2.5,-1"
+										class="cam-lens"
+									/>
+									<line
+										x1="-4"
+										y1="-5"
+										x2="4"
+										y2="-5"
+										class="cam-lens-rim"
+									/>
+								</g>
+							</svg>
+						</div>
+					</div>
+				</div>
+
+				<input type="hidden" id="num-alt-rot-amount" value="0" />
+				<input type="hidden" id="sel-alt-rot-dir" value="Right" />
+				<input type="hidden" id="num-alt-pitch" value="4" />
+			</div>
+		</div>
+	</div>
+</div>
+
+<div
+	id="modal-pattern-config"
+	class="modal-overlay hidden"
+	style="display: none"
+>
+	<div class="buff-modal-card pattern-settings-card" style="max-width: 420px">
+		<div class="buff-modal-header">
+			<span class="buff-modal-title" id="lbl-pattern-settings-title"
+				>Pattern Custom Settings</span
+			>
+			<button class="btn-close-modal" id="btn-close-pattern-modal">✕</button>
+		</div>
+		<div
+			class="pattern-settings-body"
+			id="pattern-settings-form"
+			style="
+				padding: 14px;
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+				max-height: 280px;
+				overflow-y: auto;
+			"
+		></div>
+		<div class="buff-modal-footer">
+			<button
+				class="btn-stat-action"
+				id="btn-cancel-pattern-modal"
+				style="width: auto; padding: 4px 12px"
+			>
+				Cancel
+			</button>
+			<button
+				class="btn-primary-action"
+				id="btn-save-pattern-modal"
+				style="margin-left: auto; width: auto; padding: 4px 16px"
+			>
+				Done
+			</button>
+		</div>
+	</div>
+</div>
+
+<div
+	id="modal-field-preview"
+	class="modal-overlay hidden"
+	style="display: none"
+>
+	<div class="field-preview-card">
+		<div class="buff-modal-header">
+			<div
+				style="
+					display: flex;
+					align-items: center;
+					gap: 8px;
+					flex-wrap: wrap;
+				"
+			>
+				<span class="buff-modal-title" id="lbl-field-preview-title"
+					>Field Preview & Sprinkler Placement</span
+				>
+				<span style="color: var(--text-dim); font-size: 11px">—</span>
+				<div
+					class="field-preview-subtitle"
+					id="lbl-field-preview-dims"
+					style="
+						display: flex;
+						align-items: center;
+						gap: 6px;
+						margin-top: 0;
+					"
+				>
+					<img
+						id="lbl-field-preview-icon"
+						src="../assets/packs/default/buff_icons/pepper.png"
+						style="
+							width: 14px;
+							height: 14px;
+							border-radius: 2px;
+							object-fit: contain;
+						"
+						alt=""
+					/>
+					<span
+						id="lbl-field-preview-text"
+						style="
+							color: var(--text-main);
+							font-weight: 600;
+							font-size: 11px;
+						"
+						>Pepper Patch</span
+					>
+					<span
+						id="lbl-field-preview-size"
+						style="color: var(--text-dim); font-size: 10px"
+						>(27 × 21)</span
+					>
+				</div>
+			</div>
+			<button class="btn-close-modal" id="btn-close-field-preview">✕</button>
+		</div>
+
+		<div class="field-preview-body">
+			<div class="preview-fwd-marker">
+				<svg
+					width="11"
+					height="11"
+					viewBox="-6 -9 12 16"
+					style="display: inline-block; vertical-align: middle"
+				>
+					<path
+						d="M 0,-8 L 4.5,-1.5 L 1.8,-1.5 L 1.8,6 L -1.8,6 L -1.8,-1.5 L -4.5,-1.5 Z"
+						fill="#e2e8f0"
+						stroke="#18191c"
+						stroke-width="0.9"
+						stroke-linejoin="round"
+					/>
+				</svg>
+				<span class="preview-fwd-text"
+					>Player Icon (Location &amp; Rotation)</span
+				>
+			</div>
+
+			<div class="preview-canvas-wrapper" id="preview-canvas-wrapper">
+				<svg
+					id="preview-field-svg"
+					class="preview-field-svg"
+					viewBox="0 0 540 340"
+				>
+					<g id="preview-grid-group"></g>
+
+					<g id="preview-center-marker">
+						<circle cx="270" cy="170" r="5" class="preview-center-dot" />
+						<circle
+							cx="270"
+							cy="170"
+							r="16"
+							class="preview-center-ring"
+						/>
+					</g>
+
+					<polyline
+						id="preview-walk-trail"
+						class="preview-walk-trail"
+						points="270,170 270,170"
+					/>
+
+					<g
+						id="preview-sprinkler-pin"
+						class="preview-sprinkler-pin"
+						transform="translate(270, 170)"
+					>
+						<circle
+							cx="0"
+							cy="0"
+							r="14"
+							class="pin-hitbox"
+							fill="transparent"
+						/>
+						<circle cx="0" cy="0" r="6" class="sprinkler-blue-circle" />
+					</g>
+
+					<g
+						id="preview-player-arrow"
+						class="preview-player-arrow"
+						transform="translate(270, 170) rotate(0)"
+					>
+						<path
+							d="M 0,-8 L 4.5,-1.5 L 1.8,-1.5 L 1.8,6 L -1.8,6 L -1.8,-1.5 L -4.5,-1.5 Z"
+							fill="#e2e8f0"
+							stroke="#18191c"
+							stroke-width="0.9"
+							stroke-linejoin="round"
+						/>
+					</g>
+				</svg>
+			</div>
+
+			<div class="preview-toolbar">
+				<div class="preview-steppers-wrap">
+					<div
+						class="axis-stepper"
+						id="modal-stepper-y"
+						title="Up / Down Offset"
+					>
+						<button class="axis-step-btn" id="modal-btn-step-y-down">
+							▼
+						</button>
+						<span class="axis-badge" id="modal-lbl-sprinkler-y">— 0</span>
+						<button class="axis-step-btn" id="modal-btn-step-y-up">
+							▲
+						</button>
+					</div>
+
+					<div
+						class="axis-stepper"
+						id="modal-stepper-x"
+						title="Left / Right Offset"
+					>
+						<button class="axis-step-btn" id="modal-btn-step-x-left">
+							◀
+						</button>
+						<span class="axis-badge" id="modal-lbl-sprinkler-x">— 0</span>
+						<button class="axis-step-btn" id="modal-btn-step-x-right">
+							▶
+						</button>
+					</div>
+				</div>
+
+				<div
+					class="preview-step-unit-wrap"
+					id="preview-step-units"
+					title="Fine-Tuning Step Size"
+				>
+					<span class="step-unit-label">Step:</span>
+					<button type="button" class="step-unit-btn" data-step="0.1">
+						0.1
+					</button>
+					<button type="button" class="step-unit-btn" data-step="0.2">
+						0.2
+					</button>
+					<button
+						type="button"
+						class="step-unit-btn active"
+						data-step="0.5"
+					>
+						0.5
+					</button>
+					<button type="button" class="step-unit-btn" data-step="1">
+						1
+					</button>
+				</div>
+
+				<div class="preview-actions-wrap">
+					<button
+						class="btn-action-small"
+						id="btn-preview-reset-center"
+						title="Reset Sprinkler to Center (No Movement)"
+					>
+						Center Sprinkler
+					</button>
+					<button
+						class="btn-action-small"
+						id="btn-preview-replay"
+						title="Replay Arrival Sequence Animation"
+					>
+						▶ Replay
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="field-modal-footer">
+			<button class="btn-modal-cancel" id="btn-cancel-field-preview">
+				Cancel
+			</button>
+			<button class="btn-modal-apply" id="btn-apply-field-preview">
+				Apply
+			</button>
+		</div>
+	</div>
+</div>

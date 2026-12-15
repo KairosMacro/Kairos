@@ -1,0 +1,163 @@
+<div class="boost-bar-container fade-in">
+	<div class="boost-col slots-col">
+		<div class="section-title">BOOST BAR SLOTS</div>
+		<div class="slots-list" id="boost-slots-list"></div>
+
+		<div class="slot-manage-card">
+			<div class="slot-btn-grid">
+				<button class="btn-boost-action" id="btn-copy-slot">
+					Copy Slot
+				</button>
+				<button class="btn-boost-action" id="btn-paste-slot">
+					Paste Slot
+				</button>
+				<button class="btn-boost-action primary" id="btn-copy-all-boost">
+					Copy All
+				</button>
+				<button class="btn-boost-action primary" id="btn-paste-all-boost">
+					Paste All
+				</button>
+			</div>
+		</div>
+
+		<div class="config-section global-settings-section">
+			<div class="card boost-settings-card">
+				<span class="settings-prefix">Hide When:</span>
+				<label
+					class="toggle-row"
+					title="Hide overlay while macro is actively running"
+				>
+					<input
+						type="checkbox"
+						id="chk-hide-when-running"
+						class="boost-checkbox"
+					/>
+					<span class="toggle-text">Running</span>
+				</label>
+				<label
+					class="toggle-row"
+					title="Hide overlay when Roblox window is not in focus"
+				>
+					<input
+						type="checkbox"
+						id="chk-show-when-active"
+						class="boost-checkbox"
+					/>
+					<span class="toggle-text">Roblox not focused</span>
+				</label>
+			</div>
+		</div>
+	</div>
+
+	<div class="boost-col config-col">
+		<div class="modes-header">
+			<span class="section-title">TRIGGER MODES</span>
+			<span class="editing-slot-tag none" id="lbl-editing-slot"
+				>Editing: None</span
+			>
+		</div>
+
+		<div class="card modes-card" id="trigger-studio-card">
+			<div class="trigger-section">
+				<div class="trigger-section-header">
+					<span class="sub-section-title">PASSIVES & BUFFS</span>
+					<div class="passive-mode-toggle">
+						<span class="passive-toggle-label">Mode:</span>
+						<div class="segmented-control" id="passive-mode-switch">
+							<button
+								type="button"
+								class="segment-btn active"
+								data-submode="active"
+							>
+								While Active
+							</button>
+							<button
+								type="button"
+								class="segment-btn"
+								data-submode="inactive"
+							>
+								While Inactive
+							</button>
+						</div>
+					</div>
+				</div>
+				<div class="trigger-grid passives-grid" id="passives-grid"></div>
+			</div>
+
+			<div class="trigger-section">
+				<div class="trigger-section-header">
+					<span class="sub-section-title">REFRESH</span>
+				</div>
+				<div class="trigger-grid refresh-grid" id="refresh-grid"></div>
+			</div>
+
+			<div class="trigger-section" id="trigger-section-network">
+				<div class="trigger-section-header">
+					<div class="trigger-section-title-wrap">
+						<span class="sub-section-title">NETWORK</span>
+						<span
+							class="network-disabled-hint"
+							id="net-disabled-hint"
+							style="display: none"
+							>(Requires Comms)</span
+						>
+					</div>
+					<div class="network-tag-box">
+						<span class="network-tag-label">Queue Tag:</span>
+						<input
+							type="text"
+							id="txt-queue-tag"
+							class="network-tag-input"
+							value="jellybeans"
+							placeholder="jellybeans"
+						/>
+					</div>
+				</div>
+				<div class="trigger-grid network-grid" id="network-grid"></div>
+				<div
+					class="pattern-sync-row"
+					style="
+						display: flex;
+						align-items: center;
+						gap: 10px;
+						margin-top: 4px;
+					"
+				>
+					<div style="display: flex; align-items: center; gap: 5px">
+						<span class="network-tag-label" style="white-space: nowrap"
+							>Sync Wait (s):</span
+						>
+						<input
+							type="number"
+							id="num-boost-pattern-sync-timeout"
+							class="network-tag-input"
+							min="1"
+							max="120"
+							value="10"
+							style="width: 42px; text-align: center"
+						/>
+					</div>
+					<label
+						class="toggle-row"
+						style="white-space: nowrap"
+						title="Hold Main Boost Bar & Network Queue until synced Alts arrive at the field"
+					>
+						<input
+							type="checkbox"
+							id="chk-boost-delay-main-start"
+							class="boost-checkbox"
+						/>
+						<span class="toggle-text">Delay Start Until Alt Arrival</span>
+					</label>
+				</div>
+			</div>
+
+			<div class="trigger-section">
+				<div class="trigger-section-header">
+					<span class="sub-section-title">MOVEMENT & SAFETY</span>
+				</div>
+				<div class="trigger-grid safety-grid" id="safety-grid"></div>
+			</div>
+		</div>
+	</div>
+</div>
